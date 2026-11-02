@@ -1,0 +1,173 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "99aa64829080abbbdaf3b9cbc68b67aff94abe3d11ee9fa2f6c83451acfa7dd2",
+    "name": "P-n22-k2",
+    "seed": 9,
+    "instance_sha256": "bef647fd53eb85de8d555650f07c9c6dda4830bfddcedf6aedbc128ff622272e",
+    "solution_sha256": "e65416054577f6079c6bf54f8e8ee6cf5192f9d839e12a69c2c863fa625d261b"
+  },
+  "run_id": "P-n22-k2_seed9",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-30T17:18:27.304578+00:00",
+  "finished_utc": "2026-10-30T17:18:27.522237+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "P-n22-k2",
+    "dimension": 22,
+    "n_customers": 21,
+    "capacity": 160,
+    "max_vehicles": 2
+  },
+  "reference": {
+    "routes": [
+      [
+        6,
+        2,
+        13,
+        9,
+        7,
+        21,
+        17,
+        14,
+        5,
+        20
+      ],
+      [
+        16,
+        1,
+        10,
+        8,
+        18,
+        19,
+        3,
+        12,
+        15,
+        11,
+        4
+      ]
+    ],
+    "reported_cost": 216,
+    "recomputed_cost": 216,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 216,
+      "route_loads": [
+        159,
+        149
+      ],
+      "used_vehicles": 2
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        20,
+        5,
+        14,
+        17,
+        21,
+        9,
+        13,
+        2,
+        7,
+        6
+      ],
+      [
+        16,
+        1,
+        10,
+        8,
+        18,
+        19,
+        3,
+        12,
+        15,
+        11,
+        4
+      ]
+    ],
+    "distance": 216,
+    "feasible": true,
+    "generations": 9,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 9,
+    "parameters": {
+      "population_size": 63,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 216,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 0.21471691597253084,
+    "cpu_seconds": 0.19424099999999989,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false,
+    "execution_backend": "python",
+    "execution_history": [
+      {
+        "backend": "python",
+        "elapsed_seconds": 0.21471691597253084,
+        "cpu_seconds": 0.19424099999999989
+      }
+    ]
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 216,
+    "route_loads": [
+      159,
+      149
+    ],
+    "used_vehicles": 2
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      21,
+      6,
+      15,
+      18,
+      22,
+      10,
+      14,
+      3,
+      8,
+      7
+    ],
+    [
+      17,
+      2,
+      11,
+      9,
+      19,
+      20,
+      4,
+      13,
+      16,
+      12,
+      5
+    ]
+  ],
+  "metadata_file": "../../metadata.json",
+  "provenance": {
+    "source_experiment_id": "paper90_author_aligned_v1-e7f5f82a1f0ead1e",
+    "original_sha256": "c49f3b646460e583a52f7d8784386e518b5d3e119f56e4db8d66d8c81da7af5e",
+    "original_file": "migration/originals/P-n22-k2_seed9_result.json",
+    "original_run_identity": {
+      "experiment_identity_sha256": "e7f5f82a1f0ead1ec22d1c3c405f9a7429253a1e3a030be1e92049427a228165",
+      "name": "P-n22-k2",
+      "seed": 9,
+      "instance_sha256": "bef647fd53eb85de8d555650f07c9c6dda4830bfddcedf6aedbc128ff622272e",
+      "solution_sha256": "e65416054577f6079c6bf54f8e8ee6cf5192f9d839e12a69c2c863fa625d261b"
+    }
+  }
+}

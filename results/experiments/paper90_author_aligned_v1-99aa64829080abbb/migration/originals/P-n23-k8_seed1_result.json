@@ -1,0 +1,204 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "e7f5f82a1f0ead1ec22d1c3c405f9a7429253a1e3a030be1e92049427a228165",
+    "name": "P-n23-k8",
+    "seed": 1,
+    "instance_sha256": "ed233a73ad6382eb4669d38a6267f8c9e80daf73e7115f93fdbd279e7243b453",
+    "solution_sha256": "fafced50e649c7cd693cf041577ea81b938f1ccfc31c0cf049714a0dd84f57e3"
+  },
+  "run_id": "P-n23-k8_seed1",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-30T17:18:29.657821+00:00",
+  "finished_utc": "2026-10-30T17:18:29.710419+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "P-n23-k8",
+    "dimension": 23,
+    "n_customers": 22,
+    "capacity": 40,
+    "max_vehicles": 8
+  },
+  "reference": {
+    "routes": [
+      [
+        13,
+        9,
+        17
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        3,
+        19,
+        18
+      ],
+      [
+        21,
+        20,
+        6
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        10,
+        12,
+        15,
+        11
+      ],
+      [
+        5,
+        14,
+        22
+      ]
+    ],
+    "reported_cost": 529,
+    "recomputed_cost": 529,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 529,
+      "route_loads": [
+        40,
+        38,
+        39,
+        39,
+        40,
+        37,
+        40,
+        40
+      ],
+      "used_vehicles": 8
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        18,
+        19,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        5,
+        14,
+        22
+      ],
+      [
+        10,
+        12,
+        15,
+        11
+      ],
+      [
+        17,
+        9,
+        13
+      ],
+      [
+        21,
+        20,
+        6
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "distance": 529,
+    "feasible": true,
+    "generations": 2,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 1,
+    "parameters": {
+      "population_size": 66,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 529,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 0.0497368749929592,
+    "cpu_seconds": 0.0458609999999986,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 529,
+    "route_loads": [
+      39,
+      37,
+      40,
+      40,
+      40,
+      39,
+      40,
+      38
+    ],
+    "used_vehicles": 8
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      19,
+      20,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      6,
+      15,
+      23
+    ],
+    [
+      11,
+      13,
+      16,
+      12
+    ],
+    [
+      18,
+      10,
+      14
+    ],
+    [
+      22,
+      21,
+      7
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      5,
+      8
+    ]
+  ],
+  "metadata_file": "../../metadata.json"
+}

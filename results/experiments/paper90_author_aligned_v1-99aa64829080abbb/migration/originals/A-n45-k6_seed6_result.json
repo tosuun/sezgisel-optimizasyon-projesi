@@ -1,0 +1,254 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "e7f5f82a1f0ead1ec22d1c3c405f9a7429253a1e3a030be1e92049427a228165",
+    "name": "A-n45-k6",
+    "seed": 6,
+    "instance_sha256": "b3e7a3290b732e2140aa180b0b8a83b4dcccc6297045af270c50f62edcb15f31",
+    "solution_sha256": "9096a70bad3a523db0cff59911eeae3e961d76fa9ccc4580bf939c1756a6c958"
+  },
+  "run_id": "A-n45-k6_seed6",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-30T18:08:44.930904+00:00",
+  "finished_utc": "2026-10-30T18:10:46.326987+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "A-n45-k6",
+    "dimension": 45,
+    "n_customers": 44,
+    "capacity": 100,
+    "max_vehicles": 6
+  },
+  "reference": {
+    "routes": [
+      [
+        18,
+        17,
+        11,
+        40,
+        30,
+        19,
+        34,
+        44
+      ],
+      [
+        29,
+        43,
+        13,
+        7,
+        28,
+        23
+      ],
+      [
+        32,
+        20,
+        5,
+        21,
+        33,
+        41,
+        8,
+        10,
+        3
+      ],
+      [
+        12,
+        39,
+        36,
+        42,
+        4,
+        16,
+        22,
+        9
+      ],
+      [
+        26,
+        27,
+        37,
+        24,
+        6,
+        1
+      ],
+      [
+        15,
+        25,
+        2,
+        38,
+        31,
+        35,
+        14
+      ]
+    ],
+    "reported_cost": 944,
+    "recomputed_cost": 944,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 944,
+      "route_loads": [
+        100,
+        99,
+        98,
+        100,
+        98,
+        98
+      ],
+      "used_vehicles": 6
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        44,
+        34,
+        19,
+        30,
+        40,
+        11,
+        17,
+        18
+      ],
+      [
+        23,
+        28,
+        7,
+        13,
+        43,
+        29
+      ],
+      [
+        9,
+        22,
+        16,
+        4,
+        42,
+        36,
+        39,
+        12
+      ],
+      [
+        3,
+        10,
+        8,
+        41,
+        33,
+        21,
+        5,
+        20,
+        32
+      ],
+      [
+        15,
+        25,
+        2,
+        38,
+        31,
+        35,
+        14
+      ],
+      [
+        1,
+        6,
+        24,
+        37,
+        27,
+        26
+      ]
+    ],
+    "distance": 944,
+    "feasible": true,
+    "generations": 1378,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 6,
+    "parameters": {
+      "population_size": 132,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 944,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 121.3935711249942,
+    "cpu_seconds": 121.32594500000005,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 944,
+    "route_loads": [
+      100,
+      99,
+      100,
+      98,
+      98,
+      98
+    ],
+    "used_vehicles": 6
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      45,
+      35,
+      20,
+      31,
+      41,
+      12,
+      18,
+      19
+    ],
+    [
+      24,
+      29,
+      8,
+      14,
+      44,
+      30
+    ],
+    [
+      10,
+      23,
+      17,
+      5,
+      43,
+      37,
+      40,
+      13
+    ],
+    [
+      4,
+      11,
+      9,
+      42,
+      34,
+      22,
+      6,
+      21,
+      33
+    ],
+    [
+      16,
+      26,
+      3,
+      39,
+      32,
+      36,
+      15
+    ],
+    [
+      2,
+      7,
+      25,
+      38,
+      28,
+      27
+    ]
+  ],
+  "metadata_file": "../../metadata.json"
+}

@@ -1,0 +1,222 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "99aa64829080abbbdaf3b9cbc68b67aff94abe3d11ee9fa2f6c83451acfa7dd2",
+    "name": "E-n33-k4",
+    "seed": 10,
+    "instance_sha256": "33acf9674366b432d6ba959d905c7712eb4f62fc4432ddcd6c6737b1fd887383",
+    "solution_sha256": "f6691fa840339149d20cad1c08b5741c2fb2ab05ba2dca711993d9d7b4312834"
+  },
+  "run_id": "E-n33-k4_seed10",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-30T17:20:03.365469+00:00",
+  "finished_utc": "2026-10-30T17:20:07.560968+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "E-n33-k4",
+    "dimension": 33,
+    "n_customers": 32,
+    "capacity": 8000,
+    "max_vehicles": 4
+  },
+  "reference": {
+    "routes": [
+      [
+        1,
+        15,
+        26,
+        27,
+        16,
+        28,
+        29
+      ],
+      [
+        30,
+        14,
+        31
+      ],
+      [
+        3,
+        5,
+        6,
+        10,
+        18,
+        19,
+        22,
+        21,
+        20,
+        23,
+        24,
+        25,
+        17,
+        13
+      ],
+      [
+        2,
+        12,
+        11,
+        32,
+        8,
+        9,
+        7,
+        4
+      ]
+    ],
+    "reported_cost": 835,
+    "recomputed_cost": 835,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 835,
+      "route_loads": [
+        7950,
+        5800,
+        7770,
+        7850
+      ],
+      "used_vehicles": 4
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        31,
+        14,
+        30
+      ],
+      [
+        2,
+        12,
+        11,
+        32,
+        8,
+        9,
+        7,
+        4
+      ],
+      [
+        1,
+        15,
+        26,
+        27,
+        28,
+        16,
+        29
+      ],
+      [
+        13,
+        17,
+        25,
+        24,
+        23,
+        22,
+        20,
+        21,
+        19,
+        18,
+        10,
+        6,
+        5,
+        3
+      ]
+    ],
+    "distance": 835,
+    "feasible": true,
+    "generations": 54,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 10,
+    "parameters": {
+      "population_size": 96,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 835,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 4.1925916250329465,
+    "cpu_seconds": 4.190925000000007,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false,
+    "execution_backend": "python",
+    "execution_history": [
+      {
+        "backend": "python",
+        "elapsed_seconds": 4.1925916250329465,
+        "cpu_seconds": 4.190925000000007
+      }
+    ]
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 835,
+    "route_loads": [
+      5800,
+      7850,
+      7950,
+      7770
+    ],
+    "used_vehicles": 4
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      32,
+      15,
+      31
+    ],
+    [
+      3,
+      13,
+      12,
+      33,
+      9,
+      10,
+      8,
+      5
+    ],
+    [
+      2,
+      16,
+      27,
+      28,
+      29,
+      17,
+      30
+    ],
+    [
+      14,
+      18,
+      26,
+      25,
+      24,
+      23,
+      21,
+      22,
+      20,
+      19,
+      11,
+      7,
+      6,
+      4
+    ]
+  ],
+  "metadata_file": "../../metadata.json",
+  "provenance": {
+    "source_experiment_id": "paper90_author_aligned_v1-e7f5f82a1f0ead1e",
+    "original_sha256": "203fbdec0bd2a7d5a3fffa99ddbeb575e10e479fc03115f75307664be4ab06a1",
+    "original_file": "migration/originals/E-n33-k4_seed10_result.json",
+    "original_run_identity": {
+      "experiment_identity_sha256": "e7f5f82a1f0ead1ec22d1c3c405f9a7429253a1e3a030be1e92049427a228165",
+      "name": "E-n33-k4",
+      "seed": 10,
+      "instance_sha256": "33acf9674366b432d6ba959d905c7712eb4f62fc4432ddcd6c6737b1fd887383",
+      "solution_sha256": "f6691fa840339149d20cad1c08b5741c2fb2ab05ba2dca711993d9d7b4312834"
+    }
+  }
+}

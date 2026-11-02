@@ -1,0 +1,33 @@
+{
+  "experiment_id": "paper90_author_aligned_v1-99aa64829080abbb",
+  "output_directory": "/Users/tosun/Desktop/2026-2027 Güz Dersler/Sezgisel Algoritmalar/proje/results/experiments/paper90_author_aligned_v1-99aa64829080abbb",
+  "profile_id": "paper90_author_aligned_v1",
+  "planned_runs": 900,
+  "instance_count": 90,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "execution_ready": true,
+  "preflight_errors": [],
+  "baseline_changed_files": [],
+  "status": "interrupted",
+  "terminal_runs": 416,
+  "valid_runs": 416,
+  "no_feasible_solution_runs": 0,
+  "interrupted_attempts": 1,
+  "error_attempts": 0,
+  "pending_runs": 484,
+  "executed_this_invocation": 5,
+  "skipped_completed": 412,
+  "last_run": "P-n50-k10_seed7",
+  "updated_utc": "2026-10-31T20:31:34.261631+00:00"
+}

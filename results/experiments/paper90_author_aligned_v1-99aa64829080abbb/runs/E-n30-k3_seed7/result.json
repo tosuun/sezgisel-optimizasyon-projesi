@@ -1,0 +1,205 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "99aa64829080abbbdaf3b9cbc68b67aff94abe3d11ee9fa2f6c83451acfa7dd2",
+    "name": "E-n30-k3",
+    "seed": 7,
+    "instance_sha256": "6b1d543c3e1e2d11ca7f4ae076bac73faea45567e7537367937a7c7ad97816a3",
+    "solution_sha256": "07d32c08b6ea311955dc0c557c26135bece0afc22f09ff532f29e1cd030685eb"
+  },
+  "run_id": "E-n30-k3_seed7",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-30T17:18:40.738962+00:00",
+  "finished_utc": "2026-10-30T17:18:42.396792+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "E-n30-k3",
+    "dimension": 30,
+    "n_customers": 29,
+    "capacity": 4500,
+    "max_vehicles": 3
+  },
+  "reference": {
+    "routes": [
+      [
+        18,
+        23,
+        10,
+        11,
+        12,
+        8,
+        14,
+        9,
+        17,
+        7,
+        13,
+        16,
+        15,
+        19
+      ],
+      [
+        20,
+        3,
+        4,
+        1,
+        5,
+        2,
+        22
+      ],
+      [
+        21,
+        6,
+        24,
+        25,
+        29,
+        27,
+        28,
+        26
+      ]
+    ],
+    "reported_cost": 534,
+    "recomputed_cost": 534,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 534,
+      "route_loads": [
+        4025,
+        4225,
+        4500
+      ],
+      "used_vehicles": 3
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        18,
+        23,
+        10,
+        11,
+        12,
+        8,
+        14,
+        9,
+        17,
+        7,
+        13,
+        16,
+        15,
+        19
+      ],
+      [
+        26,
+        28,
+        27,
+        29,
+        25,
+        24,
+        6,
+        21
+      ],
+      [
+        20,
+        3,
+        4,
+        1,
+        5,
+        2,
+        22
+      ]
+    ],
+    "distance": 534,
+    "feasible": true,
+    "generations": 27,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 7,
+    "parameters": {
+      "population_size": 87,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 534,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 1.6552789999986999,
+    "cpu_seconds": 1.6542819999999985,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false,
+    "execution_backend": "python",
+    "execution_history": [
+      {
+        "backend": "python",
+        "elapsed_seconds": 1.6552789999986999,
+        "cpu_seconds": 1.6542819999999985
+      }
+    ]
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 534,
+    "route_loads": [
+      4025,
+      4500,
+      4225
+    ],
+    "used_vehicles": 3
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      19,
+      24,
+      11,
+      12,
+      13,
+      9,
+      15,
+      10,
+      18,
+      8,
+      14,
+      17,
+      16,
+      20
+    ],
+    [
+      27,
+      29,
+      28,
+      30,
+      26,
+      25,
+      7,
+      22
+    ],
+    [
+      21,
+      4,
+      5,
+      2,
+      6,
+      3,
+      23
+    ]
+  ],
+  "metadata_file": "../../metadata.json",
+  "provenance": {
+    "source_experiment_id": "paper90_author_aligned_v1-e7f5f82a1f0ead1e",
+    "original_sha256": "f39ea7cab0bac4b7a20afd7e37120b45d9aa7b8373be5b7263541f432b56683e",
+    "original_file": "migration/originals/E-n30-k3_seed7_result.json",
+    "original_run_identity": {
+      "experiment_identity_sha256": "e7f5f82a1f0ead1ec22d1c3c405f9a7429253a1e3a030be1e92049427a228165",
+      "name": "E-n30-k3",
+      "seed": 7,
+      "instance_sha256": "6b1d543c3e1e2d11ca7f4ae076bac73faea45567e7537367937a7c7ad97816a3",
+      "solution_sha256": "07d32c08b6ea311955dc0c557c26135bece0afc22f09ff532f29e1cd030685eb"
+    }
+  }
+}

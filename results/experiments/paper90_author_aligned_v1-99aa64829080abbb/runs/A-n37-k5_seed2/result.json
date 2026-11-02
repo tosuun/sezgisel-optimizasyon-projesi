@@ -1,0 +1,242 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "99aa64829080abbbdaf3b9cbc68b67aff94abe3d11ee9fa2f6c83451acfa7dd2",
+    "name": "A-n37-k5",
+    "seed": 2,
+    "instance_sha256": "8b3c9c86c6ec147d6699ef1a7e9b33d7d2637c6b8f254922ff3494d56efed3d0",
+    "solution_sha256": "b2141e45f0f7ce786cd1fbdbffff854d1526b045b39dc969c77a8576b0346741"
+  },
+  "run_id": "A-n37-k5_seed2",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-30T17:21:38.075622+00:00",
+  "finished_utc": "2026-10-30T17:21:42.034100+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "A-n37-k5",
+    "dimension": 37,
+    "n_customers": 36,
+    "capacity": 100,
+    "max_vehicles": 5
+  },
+  "reference": {
+    "routes": [
+      [
+        22,
+        13,
+        10,
+        6,
+        5,
+        33,
+        4,
+        7
+      ],
+      [
+        1,
+        12,
+        2,
+        19,
+        20,
+        23,
+        14,
+        17
+      ],
+      [
+        36,
+        29,
+        32,
+        28,
+        31,
+        30,
+        15
+      ],
+      [
+        3,
+        24,
+        9,
+        11,
+        27,
+        8,
+        25,
+        35,
+        18,
+        26,
+        34
+      ],
+      [
+        21,
+        16
+      ]
+    ],
+    "reported_cost": 669,
+    "recomputed_cost": 669,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 669,
+      "route_loads": [
+        96,
+        98,
+        83,
+        91,
+        39
+      ],
+      "used_vehicles": 5
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        15,
+        30,
+        31,
+        28,
+        32,
+        29,
+        36
+      ],
+      [
+        1,
+        12,
+        2,
+        19,
+        20,
+        23,
+        14,
+        17
+      ],
+      [
+        34,
+        26,
+        18,
+        35,
+        25,
+        8,
+        27,
+        11,
+        9,
+        24,
+        3
+      ],
+      [
+        22,
+        13,
+        10,
+        6,
+        5,
+        33,
+        4,
+        7
+      ],
+      [
+        16,
+        21
+      ]
+    ],
+    "distance": 669,
+    "feasible": true,
+    "generations": 34,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 2,
+    "parameters": {
+      "population_size": 108,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 669,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 3.955045499955304,
+    "cpu_seconds": 3.941823999999997,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false,
+    "execution_backend": "python",
+    "execution_history": [
+      {
+        "backend": "python",
+        "elapsed_seconds": 3.955045499955304,
+        "cpu_seconds": 3.941823999999997
+      }
+    ]
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 669,
+    "route_loads": [
+      83,
+      98,
+      91,
+      96,
+      39
+    ],
+    "used_vehicles": 5
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      16,
+      31,
+      32,
+      29,
+      33,
+      30,
+      37
+    ],
+    [
+      2,
+      13,
+      3,
+      20,
+      21,
+      24,
+      15,
+      18
+    ],
+    [
+      35,
+      27,
+      19,
+      36,
+      26,
+      9,
+      28,
+      12,
+      10,
+      25,
+      4
+    ],
+    [
+      23,
+      14,
+      11,
+      7,
+      6,
+      34,
+      5,
+      8
+    ],
+    [
+      17,
+      22
+    ]
+  ],
+  "metadata_file": "../../metadata.json",
+  "provenance": {
+    "source_experiment_id": "paper90_author_aligned_v1-e7f5f82a1f0ead1e",
+    "original_sha256": "64f16157381d204fa3ae7c2188c4a38519a0a4eab91fe90ffc004edd8cd191ac",
+    "original_file": "migration/originals/A-n37-k5_seed2_result.json",
+    "original_run_identity": {
+      "experiment_identity_sha256": "e7f5f82a1f0ead1ec22d1c3c405f9a7429253a1e3a030be1e92049427a228165",
+      "name": "A-n37-k5",
+      "seed": 2,
+      "instance_sha256": "8b3c9c86c6ec147d6699ef1a7e9b33d7d2637c6b8f254922ff3494d56efed3d0",
+      "solution_sha256": "b2141e45f0f7ce786cd1fbdbffff854d1526b045b39dc969c77a8576b0346741"
+    }
+  }
+}

@@ -90,10 +90,93 @@ class AnalysisTests(unittest.TestCase):
         for field in ['gap_best', 'gap_avg']:
             self.assertEqual(sum(interval[field] for interval in data['histogram']), 2)
 
+    def test_submission_tables_keep_main_and_extra_results_separate(self):
+        main=analysis.analyze(self.experiment)
+        extra=deepcopy(main)
+        extra['instances'][0]['avg']+=7
+        text=analysis.submission_tables(main,extra)
+        self.assertIn('Ana: 2 problem × 3 tekrar',text)
+        self.assertIn('Ek: 2 problem × 3 tekrar',text)
+        self.assertIn('| Ana | A-n32-k5 |',text)
+        self.assertIn('| Ek | A-n32-k5 |',text)
+        self.assertIn(analysis.format_number(extra['instances'][0]['avg']),text)
+        for number in range(6,13):self.assertIn(f'Tablo {number}',text)
+        self.assertIn('Şekil 6 ve Tablo 4–5',text)
+        self.assertIn('yeniden üretilmemiştir',text)
+        self.assertEqual(main['instances'][0]['avg']+7,extra['instances'][0]['avg'])
+
+    def test_route_panels_use_measured_solutions_and_mark_missing_groups(self):
+        main=analysis.analyze(self.experiment)
+        panels=analysis.paper_route_panels([('Ana',main)])
+        self.assertEqual(len(panels),6)
+        available=[p for p in panels if p['available']]
+        self.assertEqual({p['name'] for p in available},{'A-n32-k5','P-n16-k8'})
+        for panel in available:
+            run=next(r for r in main['runs'] if r['name']==panel['name'] and r['seed']==panel['seed'])
+            self.assertEqual(panel['routes'],run['routes'])
+            self.assertEqual(panel['distance'],run['distance'])
+        self.assertEqual({p['group'] for p in panels if not p['available']},set('BEFM'))
+        self.assertFalse(next(p for p in available if p['group']=='P')['same_paper_instance'])
+
     def test_incomplete_experiment_refused(self):
         self.result_path().unlink()
         with self.assertRaisesRegex(ValueError, '5/6'):
             analysis.analyze(self.experiment)
+
+    def test_extra_native_runs_do_not_claim_imported_python_results_or_reduced_generation_budget(self):
+        data=analysis.analyze(self.experiment)
+        data['config'].update(time_limit_seconds=None,max_generations_by_group={g:500000 if g=='M' else 200000 for g in 'ABPEFM'})
+        data['environment']['arithmetic_backend']={'backend':'native_c_v1'}
+        data['summary']['seconds_by_backend']={'python':0,'native_c_v1':10}
+        text=analysis.comparison_tables(data)
+        self.assertIn('yalnız tekrar sayısı daha azdır',text)
+        self.assertIn('eski koşulardan sonuç aktarılmamıştır',text)
+        self.assertNotIn('Önceki Python sonuçları kaynak kaydıyla aktarılmıştır',text)
+        data['summary']['seconds_by_backend']['python']=5
+        self.assertIn('Önceki Python sonuçları kaynak kaydıyla aktarılmıştır',analysis.comparison_tables(data))
+
+    def test_partial_scope_matches_paper_only_on_fully_repeated_problems(self):
+        self.result_path().unlink()
+        data = analysis.analyze(self.experiment, allow_partial=True)
+        self.assertTrue(data['summary']['is_partial'])
+        self.assertEqual(data['summary']['run_count'], 5)
+        self.assertEqual(data['summary']['comparison_run_count'], 3)
+        self.assertEqual(data['summary']['pending_runs'], 1)
+        self.assertEqual([row['name'] for row in data['instances']], ['P-n16-k8'])
+        self.assertEqual(data['partial_instances'][0]['name'], 'A-n32-k5')
+        self.assertEqual(data['partial_instances'][0]['repeat_count'], 2)
+        self.assertEqual(data['summary']['paper_best_optimum'], 1)
+        self.assertEqual(len(data['snapshot']['terminal_result_files']), 5)
+        text = analysis.comparison_tables(data)
+        self.assertIn('Sınırlı doğrulama kapsamı', text)
+        self.assertIn('5/6 tamamlanmış', text)
+        self.assertIn('genellenemez', text)
+        self.assertIn('Eksik tekrarlı problemler', text)
+        self.assertEqual(sum(row['gap_best'] for row in data['histogram']), 1)
+
+    def test_partial_scope_keeps_failed_completed_run_in_main_comparison(self):
+        for seed in self.config['seeds']:
+            self.result_path(seed=seed).unlink()
+        path=self.result_path(name='P-n16-k8',seed=43)
+        record=analysis.read_json(path)
+        record.update(status='no_feasible_solution',gap_percent=None)
+        record['result'].update(best_routes=None,distance=None,feasible=False)
+        path.write_text(json.dumps(record))
+        data=analysis.analyze(self.experiment,allow_partial=True)
+        self.assertEqual(data['summary']['unstarted_instance_count'],1)
+        self.assertEqual(data['summary']['no_feasible_solution_runs'],1)
+        self.assertIsNone(data['instances'][0]['avg'])
+        self.assertFalse(data['instances'][0]['all_optimum'])
+        self.assertEqual(data['summary']['comparison_run_count'],3)
+
+    def test_partial_scope_still_rejects_corrupt_completed_result(self):
+        self.result_path().unlink()
+        path=self.result_path(name='P-n16-k8',seed=42)
+        record=analysis.read_json(path)
+        record['result']['distance']+=1
+        path.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError,'mesafesi'):
+            analysis.analyze(self.experiment,allow_partial=True)
 
     def test_mixed_experiment_refused(self):
         path = self.result_path()

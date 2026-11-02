@@ -70,3 +70,27 @@ P-n16-k8 ve A-n32-k5, tohum 1/2/3 ile makalenin nesil sınırları altında, sü
 B-n57-k7 ve M-n121-k7 için 5 saniyelik ayrı süre tanıları yapılmıştır. Bunlar **nihai karşılaştırma sonucu değildir**; 900 koşuya eklenmez. Büyük örnekte bu süre bir tam nesli bile bitirmeye yetmemiştir. Önceki 79 dakikalık kısa deneyi 10/3 ile çarparak tam bütçenin süresini tahmin etmek doğru değildir.
 
 **900 koşuluk yeni deney henüz başlatılmadı.** Küçük pilotun başarılı olması, 90 problemde makaledeki 88 optimumun bulunacağını garanti etmez. Nihai başarı ancak yeni deney tamamlandıktan sonra değerlendirilir.
+
+
+## 31 Ekim 2026 — C ile hızlandırma ve kayıtların korunması
+
+Takas ve taşıma taramalarının tamsayılı hesapları `src/search_native.c` içinde C'ye çevrildi. `src/native_search.py` bunları ctypes ile çağırır. Yerel aramanın tekrar/onarım sırası, Python Random, başlangıç popülasyonu, mutasyon, çaprazlama, seçim, nesil sınırları ve durma koşulları korunur. C RNG veya referans çözüm enjeksiyonu yoktur. Saf Python kaynak dosyaları değiştirilmedi. Derleme Apple clang ile `-O3 -std=c99 -fPIC -shared` kullanır; kayan nokta yaklaşıklaştırması uygulanmaz.
+
+`tools/run_fast.py` deney kimliğine C kaynağını, bağlayıcıyı, hızlı çalıştırıcıyı, derleyici bayraklarını ve derlenmiş kitaplık özetini ekler. Önceki deneyle aynı kimlikte çalışıyormuş gibi davranılmaz. Eski komut saf Python deneyine aittir; C ile devam için hızlı çalıştırıcı komutu kullanılır.
+
+Aktarımda eski kaynak sürümü, veri özetleri, profil, Python ortamı, koşu/ara kayıt kimlikleri, terminal sonuçların bağımsız koordinat maliyeti ve ara kaydın çözücü kimliği doğrulanır. Eski deney klasörü korunur; özgün sonuç/ara kayıt dosyaları yeni deneyin `migration/originals/` klasöründe de SHA256 ile saklanır. Yeni dış deney kimliği ve ara kaydın deney bağlantısı değiştirilir; popülasyon, RNG durumu, nesil/hedef, en iyi plan ve önceki süreler aynen korunur. Yeni deneyde bu sonuçlar yeniden üretilmiş C sonuçları diye sunulmaz.
+
+Koşuların `execution_history` alanı önceki Python ve yeni C bölümlerinin CPU/aktif sürelerini ayrı tutar. Analiz bu bölümlerin toplamını denetler, uygulamaya göre süre dökümü verir ve karma toplamların saf Python/C performans ölçümü olmadığını belirtir. Eski Python süreleri yeniden ölçeklenmez. Derleyici veya kitaplık değişirse kimlik kontrolü ayrı deney oluşturur.
+
+Doğrulama: 76 test geçti. 500 rastgele planda, boş/aşırı yüklü rotalar ve sıfır talepler dahil, her iki operatörün çıktıları Python ile aynı bulundu. Python ara kaydından devamda popülasyon, en iyi plan, RNG, nesil ve hedef durumu eşleşti. Mevcut 72 test C etkin halde de geçti. Gerçek 412 tamamlanmış sonuç ve bir ara kayıt kopyasıyla yapılan aktarımda yeni koşu başlatılmadı.
+
+Gerçek `P-n50-k10_seed3` ara kaydında 13756. nesilden beş nesillik devam ölçümü: Python 0.7930 s, C hızlandırmalı Python 0.1407 s; yaklaşık 5.63 kat hız. Saat alanları dışında son ara kayıt durumu birebir eşleşti. Bu kısa ve tek örnekli ölçüm bütün veri kümesi için hız garantisi veya kalan süre tahmini değildir. Tam 900 koşuluk performans sonucu henüz elde edilmedi.
+
+
+## 1 Kasım 2026 — Son teslimde tablo ve grafik eşleştirmesi
+
+Önceki yardımcı sütun/histogram/süre dağılımı grafikleri teslimden çıkarıldı. Tek karşılaştırma dosyası makaledeki Tablo 6–12 düzenini kullanır; ana 10 tekrarlı ve ek 3 tekrarlı deneyler ayrı satır/ortalamalarla korunur. Sonuçlar veya tekrarlar birleştirilmez.
+
+Şekil 7 gibi üç satır ve iki sütunlu rota çözümü figürü üretilir. A-n33-k6, B-n38-k6, F-n72-k4 ve M-n101-k10 makaledeki örneklerle aynıdır. Ölçülmeyen P-n76-k5/E-n101-k14 yerine P-n60-k10/E-n76-k10 çizilir ve bu fark figürde belirtilir. Çizilen rotalar bağımsız denetlenmiş gerçek terminal sonuçlarından, en iyi maliyet ve ardından en küçük tohum kuralıyla seçilir. Kalibrasyon için F–CR/strateji taraması yapılmadığından Şekil 6 ve Tablo 4–5 üretilmez. Diğer algoritmalarla Tablo 13–15 istatistiksel testleri de hesaplanmaz.
+
+Yeni `--extra-experiment` analiz seçeneği, iki deneyin her birini bağımsız doğrular. Figür seçimi ve tabloların deneyleri ayrı tutması da test kapsamındadır; toplam 82 test başarılıdır. Ham terminal kayıtlar korunur; tamamlanan/yarım kalan koşuların çalışma günlükleri ve ara kayıtları proje dışında yedeklenir. Arşivdeki ara kayıtlar geri alınmadan önceki yarım koşunun kaldığı noktadan devamı beklenmemelidir.

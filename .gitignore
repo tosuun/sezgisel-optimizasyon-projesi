@@ -32,3 +32,16 @@ Thumbs.db
 
 # Sunum dosyaları ve kişisel sunum notları
 /sunum/
+
+# Yerel C derleme çıktıları
+*.so
+*.dylib
+
+# Yerel LaTeX derleme ara dosyaları
+/report/overleaf/*.aux
+/report/overleaf/*.log
+/report/overleaf/*.out
+/report/overleaf/*.toc
+/report/overleaf/*.fls
+/report/overleaf/*.fdb_latexmk
+/report/overleaf/*.synctex.gz

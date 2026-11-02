@@ -1,0 +1,189 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "99aa64829080abbbdaf3b9cbc68b67aff94abe3d11ee9fa2f6c83451acfa7dd2",
+    "name": "E-n22-k4",
+    "seed": 7,
+    "instance_sha256": "64abec768ee250e25523efe16519de5caa321ccea98aa927fc7b626629b09899",
+    "solution_sha256": "d3294f16867c6a74bc79f4dad4009f1be639479901c86c3580bf0368feb19a83"
+  },
+  "run_id": "E-n22-k4_seed7",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-30T17:18:24.192097+00:00",
+  "finished_utc": "2026-10-30T17:18:24.290225+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "E-n22-k4",
+    "dimension": 22,
+    "n_customers": 21,
+    "capacity": 6000,
+    "max_vehicles": 4
+  },
+  "reference": {
+    "routes": [
+      [
+        17,
+        20,
+        18,
+        15,
+        12
+      ],
+      [
+        16,
+        19,
+        21,
+        14
+      ],
+      [
+        13,
+        11,
+        4,
+        3,
+        8,
+        10
+      ],
+      [
+        9,
+        7,
+        5,
+        2,
+        1,
+        6
+      ]
+    ],
+    "reported_cost": 375,
+    "recomputed_cost": 375,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 375,
+      "route_loads": [
+        5900,
+        5600,
+        5400,
+        5600
+      ],
+      "used_vehicles": 4
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        13,
+        11,
+        4,
+        3,
+        8,
+        10
+      ],
+      [
+        6,
+        1,
+        2,
+        5,
+        7,
+        9
+      ],
+      [
+        16,
+        19,
+        21,
+        14
+      ],
+      [
+        17,
+        20,
+        18,
+        15,
+        12
+      ]
+    ],
+    "distance": 375,
+    "feasible": true,
+    "generations": 3,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 7,
+    "parameters": {
+      "population_size": 63,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 375,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 0.09600937500363216,
+    "cpu_seconds": 0.08767800000000037,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false,
+    "execution_backend": "python",
+    "execution_history": [
+      {
+        "backend": "python",
+        "elapsed_seconds": 0.09600937500363216,
+        "cpu_seconds": 0.08767800000000037
+      }
+    ]
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 375,
+    "route_loads": [
+      5400,
+      5600,
+      5600,
+      5900
+    ],
+    "used_vehicles": 4
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      14,
+      12,
+      5,
+      4,
+      9,
+      11
+    ],
+    [
+      7,
+      2,
+      3,
+      6,
+      8,
+      10
+    ],
+    [
+      17,
+      20,
+      22,
+      15
+    ],
+    [
+      18,
+      21,
+      19,
+      16,
+      13
+    ]
+  ],
+  "metadata_file": "../../metadata.json",
+  "provenance": {
+    "source_experiment_id": "paper90_author_aligned_v1-e7f5f82a1f0ead1e",
+    "original_sha256": "7ce0e36255bef044a13c3d43ad0bac0c5cc11a3b7edb6d7a8f09da329c51f47f",
+    "original_file": "migration/originals/E-n22-k4_seed7_result.json",
+    "original_run_identity": {
+      "experiment_identity_sha256": "e7f5f82a1f0ead1ec22d1c3c405f9a7429253a1e3a030be1e92049427a228165",
+      "name": "E-n22-k4",
+      "seed": 7,
+      "instance_sha256": "64abec768ee250e25523efe16519de5caa321ccea98aa927fc7b626629b09899",
+      "solution_sha256": "d3294f16867c6a74bc79f4dad4009f1be639479901c86c3580bf0368feb19a83"
+    }
+  }
+}

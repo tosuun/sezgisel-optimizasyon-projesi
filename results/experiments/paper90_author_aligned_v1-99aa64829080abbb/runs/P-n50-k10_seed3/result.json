@@ -1,0 +1,314 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "99aa64829080abbbdaf3b9cbc68b67aff94abe3d11ee9fa2f6c83451acfa7dd2",
+    "name": "P-n50-k10",
+    "seed": 3,
+    "instance_sha256": "4f11c9fdc78fb16223e035fc91aac8f43a7af111b65535c02bef2ce0d9e2b410",
+    "solution_sha256": "87269cfa6a75575f030481812f975244f1b9ee536e2ffba9428f5b46b85df225"
+  },
+  "run_id": "P-n50-k10_seed3",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-31T19:51:50.287312+00:00",
+  "finished_utc": "2026-10-31T19:53:21.315812+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "P-n50-k10",
+    "dimension": 50,
+    "n_customers": 49,
+    "capacity": 100,
+    "max_vehicles": 10
+  },
+  "reference": {
+    "routes": [
+      [
+        16,
+        23,
+        43,
+        41,
+        42,
+        22,
+        6
+      ],
+      [
+        3,
+        44,
+        32,
+        9
+      ],
+      [
+        21,
+        36,
+        37,
+        20,
+        15,
+        13
+      ],
+      [
+        39,
+        31,
+        25,
+        18,
+        24,
+        49
+      ],
+      [
+        35,
+        11,
+        38,
+        10
+      ],
+      [
+        17,
+        40,
+        12,
+        26
+      ],
+      [
+        2,
+        28,
+        1,
+        33
+      ],
+      [
+        30,
+        48,
+        47,
+        5,
+        29
+      ],
+      [
+        46,
+        27,
+        45,
+        4
+      ],
+      [
+        34,
+        8,
+        19,
+        14,
+        7
+      ]
+    ],
+    "reported_cost": 696,
+    "recomputed_cost": 696,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 696,
+      "route_loads": [
+        100,
+        85,
+        96,
+        100,
+        97,
+        87,
+        100,
+        95,
+        95,
+        96
+      ],
+      "used_vehicles": 10
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        21,
+        36,
+        37,
+        20,
+        15,
+        13
+      ],
+      [
+        17,
+        40,
+        12,
+        26
+      ],
+      [
+        7,
+        14,
+        19,
+        8,
+        34
+      ],
+      [
+        35,
+        11,
+        38,
+        10
+      ],
+      [
+        2,
+        28,
+        1,
+        33
+      ],
+      [
+        49,
+        24,
+        18,
+        25,
+        31,
+        39
+      ],
+      [
+        6,
+        22,
+        42,
+        41,
+        43,
+        23,
+        16
+      ],
+      [
+        3,
+        44,
+        32,
+        9
+      ],
+      [
+        30,
+        48,
+        47,
+        5,
+        29
+      ],
+      [
+        4,
+        45,
+        27,
+        46
+      ]
+    ],
+    "distance": 696,
+    "feasible": true,
+    "generations": 17003,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 3,
+    "parameters": {
+      "population_size": 147,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 696,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 2385.564813624951,
+    "cpu_seconds": 2383.5472170000003,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": true,
+    "execution_history": [
+      {
+        "backend": "python",
+        "elapsed_seconds": 2294.5440747499815,
+        "cpu_seconds": 2292.580436
+      },
+      {
+        "backend": "native_c_v1",
+        "elapsed_seconds": 91.02073887496954,
+        "cpu_seconds": 90.96678100000008
+      }
+    ],
+    "execution_backend": "native_c_v1"
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 696,
+    "route_loads": [
+      96,
+      87,
+      96,
+      97,
+      100,
+      100,
+      100,
+      85,
+      95,
+      95
+    ],
+    "used_vehicles": 10
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      22,
+      37,
+      38,
+      21,
+      16,
+      14
+    ],
+    [
+      18,
+      41,
+      13,
+      27
+    ],
+    [
+      8,
+      15,
+      20,
+      9,
+      35
+    ],
+    [
+      36,
+      12,
+      39,
+      11
+    ],
+    [
+      3,
+      29,
+      2,
+      34
+    ],
+    [
+      50,
+      25,
+      19,
+      26,
+      32,
+      40
+    ],
+    [
+      7,
+      23,
+      43,
+      42,
+      44,
+      24,
+      17
+    ],
+    [
+      4,
+      45,
+      33,
+      10
+    ],
+    [
+      31,
+      49,
+      48,
+      6,
+      30
+    ],
+    [
+      5,
+      46,
+      28,
+      47
+    ]
+  ],
+  "metadata_file": "../../metadata.json"
+}

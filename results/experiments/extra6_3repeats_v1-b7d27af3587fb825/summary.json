@@ -1,0 +1,26 @@
+{
+  "experiment_id": "extra6_3repeats_v1-b7d27af3587fb825",
+  "output_directory": "/Users/tosun/Desktop/2026-2027 Güz Dersler/Sezgisel Algoritmalar/proje/results/experiments/extra6_3repeats_v1-b7d27af3587fb825",
+  "profile_id": "extra6_3repeats_v1",
+  "planned_runs": 18,
+  "instance_count": 6,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "execution_ready": true,
+  "preflight_errors": [],
+  "baseline_changed_files": [],
+  "status": "completed",
+  "terminal_runs": 18,
+  "valid_runs": 18,
+  "no_feasible_solution_runs": 0,
+  "interrupted_attempts": 0,
+  "error_attempts": 0,
+  "pending_runs": 0,
+  "executed_this_invocation": 9,
+  "skipped_completed": 9,
+  "last_run": "M-n101-k10_seed3",
+  "updated_utc": "2026-11-01T08:51:17.528782+00:00"
+}

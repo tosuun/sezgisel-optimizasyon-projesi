@@ -1,0 +1,230 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "99aa64829080abbbdaf3b9cbc68b67aff94abe3d11ee9fa2f6c83451acfa7dd2",
+    "name": "A-n33-k5",
+    "seed": 1,
+    "instance_sha256": "35712de0054a0fbfd609d5cdb4ec638c39f7c181b6e39e3c8bf6f8e359b78aef",
+    "solution_sha256": "d8045df85ee1f1cee362f884ea0c52f0a5f6c3e3dcd06bcc644a0da79974e43b"
+  },
+  "run_id": "A-n33-k5_seed1",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-30T17:19:29.395776+00:00",
+  "finished_utc": "2026-10-30T17:19:30.745495+00:00",
+  "profile_id": "paper90_author_aligned_v1",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "A-n33-k5",
+    "dimension": 33,
+    "n_customers": 32,
+    "capacity": 100,
+    "max_vehicles": 5
+  },
+  "reference": {
+    "routes": [
+      [
+        15,
+        17,
+        9,
+        3,
+        16,
+        29
+      ],
+      [
+        12,
+        5,
+        26,
+        7,
+        8,
+        13,
+        32,
+        2
+      ],
+      [
+        20,
+        4,
+        27,
+        25,
+        30,
+        10
+      ],
+      [
+        23,
+        28,
+        18,
+        22
+      ],
+      [
+        24,
+        6,
+        19,
+        14,
+        21,
+        1,
+        31,
+        11
+      ]
+    ],
+    "reported_cost": 661,
+    "recomputed_cost": 661,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 661,
+      "route_loads": [
+        92,
+        97,
+        98,
+        61,
+        98
+      ],
+      "used_vehicles": 5
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        20,
+        5,
+        26,
+        7,
+        8,
+        13,
+        32,
+        2
+      ],
+      [
+        29,
+        16,
+        3,
+        9,
+        17,
+        15
+      ],
+      [
+        18,
+        28,
+        23,
+        22
+      ],
+      [
+        24,
+        6,
+        19,
+        14,
+        21,
+        1,
+        31,
+        11
+      ],
+      [
+        10,
+        30,
+        25,
+        27,
+        12,
+        4
+      ]
+    ],
+    "distance": 661,
+    "feasible": true,
+    "generations": 16,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 1,
+    "parameters": {
+      "population_size": 96,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 200000,
+      "known_optimum": 661,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 1.3464818749926053,
+    "cpu_seconds": 1.345489999999998,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false,
+    "execution_backend": "python",
+    "execution_history": [
+      {
+        "backend": "python",
+        "elapsed_seconds": 1.3464818749926053,
+        "cpu_seconds": 1.345489999999998
+      }
+    ]
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 661,
+    "route_loads": [
+      96,
+      92,
+      61,
+      98,
+      99
+    ],
+    "used_vehicles": 5
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      21,
+      6,
+      27,
+      8,
+      9,
+      14,
+      33,
+      3
+    ],
+    [
+      30,
+      17,
+      4,
+      10,
+      18,
+      16
+    ],
+    [
+      19,
+      29,
+      24,
+      23
+    ],
+    [
+      25,
+      7,
+      20,
+      15,
+      22,
+      2,
+      32,
+      12
+    ],
+    [
+      11,
+      31,
+      26,
+      28,
+      13,
+      5
+    ]
+  ],
+  "metadata_file": "../../metadata.json",
+  "provenance": {
+    "source_experiment_id": "paper90_author_aligned_v1-e7f5f82a1f0ead1e",
+    "original_sha256": "ae3eabf667652b2f69401e380631bd2288afbef792b958e9b913cc02bef326b6",
+    "original_file": "migration/originals/A-n33-k5_seed1_result.json",
+    "original_run_identity": {
+      "experiment_identity_sha256": "e7f5f82a1f0ead1ec22d1c3c405f9a7429253a1e3a030be1e92049427a228165",
+      "name": "A-n33-k5",
+      "seed": 1,
+      "instance_sha256": "35712de0054a0fbfd609d5cdb4ec638c39f7c181b6e39e3c8bf6f8e359b78aef",
+      "solution_sha256": "d8045df85ee1f1cee362f884ea0c52f0a5f6c3e3dcd06bcc644a0da79974e43b"
+    }
+  }
+}

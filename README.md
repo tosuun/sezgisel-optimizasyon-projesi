@@ -1,67 +1,72 @@
-# CDELS - CVRP Python uygulaması
+# CDELS — CVRP doğrulama projesi
 
-90 CVRP problemi için yazarların sabit kod akışına göre düzeltilmiş Python yeniden uygulaması. İkinci probleme uyarlama sonraki aşamadır.
+Makaledeki yöntemin Python uygulaması ve sınırlı kapsamlı doğrulaması. Takas/taşıma hesapları C ile hızlandırılabilir; paralel hesaplama kullanılmaz. İkinci probleme uyarlama bu teslimin kapsamı değildir.
 
-Önceki 270 koşu, bunlara ait tablolar/grafikler ve geçici düzeltme kontrol çıktıları proje dışına yedeklendi. `results/` yeni deney için temizdir. Eski kayıtlar yeni deneyle birleştirilmez.
+## Teslimde okunacak dosyalar
 
-## Kaynak ve yöntem
+- [Web sunumu](sunum-web/CDELS-Sunum.html) — tarayıcıda açılır; 20 bölüm, yaklaşık 13 dakika. Ok tuşlarıyla ilerle; `N` konuşmacı notları, `F` tam ekran.
 
-[ESLESTIRME.md](report/ESLESTIRME.md), düzeltilen akışı, kaynak kod/makale farklarını, sayfa numaralarını ve bilinen sınırları açıklar. Referans commit: `9c605e3283cac03d0605128dc05cb3cd180411bb`. Çeviride esas alınan kodun MIT bildirimi [LICENSE-CDELS.txt](LICENSE-CDELS.txt) içinde korunur.
+- [Derlenmiş PDF raporu](report/DOGRULAMA.pdf)
+- [Overleaf ZIP paketi](report/overleaf/overleaf_rapor.zip) ve [LaTeX kaynak kodu](report/overleaf/main.tex)
+- [Makaledeki Şekil 7 türünde rota grafikleri](results/grafikler/sekil7_rota_cozumleri.png)
+- [Kaynak kod–makale eşleştirmesi ve uygulama kararları](report/ESLESTIRME.md)
 
-Arama işlemlerinin sırası için yayımlanan C kodu, deney NP/MaxGen/tekrar değerleri için makale esas alınır. NP depo hariç 3N'dir; C main'in depo dahil varsayılanı uygulanmaz. Mutasyonun int dönüşümü ve müşteri listesi, yerel arama ve onarım gibi kaynak/sözde kod farkları raporda saklanmadan belirtilir. Kamuya açık sürümün tarihsel deney commit'i olduğu veya aynı rastgele dizilerin üretildiği garanti edilmez.
+Ana karşılaştırma **41 problem × 10 tekrar**, ek karşılaştırma **6 farklı problem × 3 tekrar** içerir. Bu 428 koşunun tamamında optimum bulunmuştur. Ayrıca P-n50-k10'un eksik tekrarlı altı koşusu ayrı saklanır; toplam 434 terminal kayıt vardır. İki deneyin ortalamaları birleştirilmez. Bu sonuçlar 90 problemin tamamının tekrarı değildir.
 
-## Dosyalar
+## Dosya düzeni
 
-| Konum | İçerik |
+| Klasör | İçerik |
 |---|---|
-| `src/` | Problem hesabı, operatörler, yerel arama, çözücü ve çalıştırıcılar |
-| `data/` | 90 CVRPLIB problemi, referans çözümleri ve makale değerleri |
-| `configs/dogrulama.json` | Yeni protokol, 90 × 10 = 900 koşu |
-| `tools/analiz.py` | Çoklu tekrar analizi, makale tabloları ve grafikler |
-| `tests/` | Doğruluk, kesintiden devam, analiz ve gerçek C çıktılarıyla davranış denetimleri |
-| `report/ESLESTIRME.md` | Uygulama kararları ve doğrulama kanıtlarının kapsamı |
-| `results/experiments/` | Yeni deney başladığında üretilecek ham kayıtlar |
+| `configs/` | Özgün 90×10 planı ve tamamlanan 6×3 ek deney planı |
+| `data/` | CVRPLIB girdileri, referans çözümleri, veri listesi ve makale değerleri |
+| `src/` | Problem hesabı, operatörler, yerel arama, çözücü ve C hızlandırıcısı |
+| `tools/` | C ile toplu çalıştırma ve sonuç analizi |
+| `tests/` | 82 otomatik test ve sabit C referans çıktıları |
+| `report/` | Tek doğrulama raporu ve yöntem kararları |
+| `sunum-web/` | İnternetsiz açılabilen tek dosyalık web sunumu ve düzenlenebilir `dist/` kaynakları |
+| `results/grafikler/` | Tek 3×2 rota figürü; makalede olmayan yardımcı grafikler kaldırılmıştır |
+| `results/ozet_ana.json`, `results/ozet_ek.json` | İstatistikler, kullanılan ham dosyalar ve SHA256 özetleri |
+| `results/experiments/` | İki deneyin değiştirilmeyen terminal sonuçları ve kaynak kayıtları |
 
-Kişisel konuşma notları korunur; eski sayılar güncel sonuç değildir. `sunum/` Git dışında kalır.
+Tablo 6–12 karşılaştırmaları PDF ve Overleaf raporundadır. Bunları tekrarlayan Markdown raporu ve tablo dosyası proje dışında arşivlenmiştir; analiz komutu gerektiğinde tabloları yeniden üretir. Eski rapor/grafikler, günlükler ve ara kayıtlar da proje dışında yedeklidir. Aktarılan Python sonuçlarının asılları `migration/originals/` içinde korunur; bunlar analizde kaynak doğrulaması için kullanılır. `configs/dogrulama.json` özgün 900 koşuluk plandır; tamamlandığı anlamına gelmez.
 
-## Yeni deney ayarları
+## Kodu inceleme sırası
 
-Tohumlar **1..10**; NP=3N (depo hariç), F=CR=0.7, ceza=100, rand/1/exp. A/B/P/E/F için **200000**, M için **500000** tamamlanmış nesil; **süre kesmesi yok**; optimum nesil sonunda kontrol edilir. “İlk on tamsayı” ifadesindeki açık liste belirsizliği raporda belirtilir.
+`configs` → `data` → `instance_io.py` → `problem.py` → `operators.py` → `local_search.py` → `solver.py` → `native_search.py` / `search_native.c` → `run_experiments.py` / `tools/run_fast.py` → `tools/analiz.py`.
 
-**900 koşuluk çalışma henüz yapılmadı. Büyük problemler uzun sürebilir; önceki kısa deneyin süresi tam bütçenin süre tahmini değildir.** Sürüm, ayar veya ortam değişirse ayrı deney kimliği oluşturulur. Eski sonuçlar aktarılmaz.
+`run_pilot.py`, kısa kontrollerin yanında toplu deneyin bağımsız çözüm denetimini sağlar.
 
-## Çalıştırma
+## Kurulum ve kontrol
 
-Python 3.12+; çözücü/analiz standart kütüphane kullanır. Aşağıdaki komutlar mevcut `sezgisel-opt-env` ortamını kullanır. Grafikler için isteğe bağlı matplotlib gerekir. Proje klasöründe, aynı Python ortamında:
+Python 3.12+ gerekir. Arama standart kütüphane kullanır; C hızlandırıcı için `cc` (Apple clang/GCC), grafikler için `matplotlib` gerekir. Python paketini `python3 -m pip install -r requirements.txt` ile kurabilirsin. Derlenmiş kitaplık proje dışındaki geçici önbellekte üretilir.
+
+Mevcut Mac ortamında, proje klasöründen testler:
 
 ```bash
 ../sezgisel-opt-env/bin/python3 -B -m unittest discover -s tests -q
 ```
 
-Yalnız plan kontrolü, deney başlatmaz:
+Tablo ve rota figürünü ham sonuçlardan yeniden üretme (optimizasyon başlamaz; çıktı klasörü yeni olmalı):
 
 ```bash
-../sezgisel-opt-env/bin/python3 -B src/run_experiments.py configs/dogrulama.json
+../sezgisel-opt-env/bin/python3 -B tools/analiz.py \
+  --experiment results/experiments/paper90_author_aligned_v1-99aa64829080abbb --partial \
+  --extra-experiment results/experiments/extra6_3repeats_v1-b7d27af3587fb825 \
+  --output results/yeniden_analiz --grafikler
 ```
 
-Uzun deneyi kullanıcı başlatmak istediğinde:
+Ek deneyin çalıştırma komutu aşağıdadır. Aynı ortam/kod/veriyle mevcut 18 sonuç denetlenip atlanır; yeni ortamda yeni deney kimliği oluşur ve hesaplama yeniden yapılır. Süre sınırı yoktur, uzun sürebilir.
 
 ```bash
-../sezgisel-opt-env/bin/python3 -B src/run_experiments.py configs/dogrulama.json --execute
+../sezgisel-opt-env/bin/python3 -B tools/run_fast.py configs/ek_dogrulama.json --execute
 ```
 
-`Ctrl+C` aktif hedef ardından ara kayıtla durmayı ister; aynı komutla devam edilir. Biten koşular yeniden hesaplanmaz. CPU süresi ve geçen süre ayrı kaydedilir. Deney sırasında kaynak kodu, veriyi, ayarı ve Python ortamını değiştirmeyin.
+## Makaleyle görsel eşleştirme
 
-Tamamlanınca çıktının `output_directory` yolunu kullanın:
+Şekil 7'nin 3×2 rota grafiği türü kullanılmıştır. P ve E panellerinde ölçtüğümüz farklı örnekler açıkça işaretlidir. Şekil 6'daki F–CR kalibrasyon taraması yapılmadığı için ona ait grafik üretilmemiştir. Ayrıntılar rapordadır.
 
-```bash
-../sezgisel-opt-env/bin/python3 -B tools/analiz.py --experiment "YENI_DENEY_KLASORUNUN_TAM_YOLU" --output results/analysis_author_aligned --grafikler
-```
+Kaynak: Souza, Boeres ve Moraes (2023), *A robust algorithm based on Differential Evolution with local search for the Capacitated Vehicle Routing Problem*. [DOI](https://doi.org/10.1016/j.swevo.2023.101245). [Yazar kodu](https://github.com/israelpereira55/CDELS), commit `9c605e3283cac03d0605128dc05cb3cd180411bb`. MIT bildirimi [LICENSE-CDELS.txt](LICENSE-CDELS.txt) içinde korunur.
 
-Çıktı klasörü yeni olmalı. Grafik istemiyorsanız `--grafikler` seçeneğini çıkarın. Analiz optimizasyon başlatmaz; bütün terminal koşular olmadan nihai tablo üretmez. En iyi, ortalama, örnek standart sapma, Best/Avg. BKS sapması, geçerli tekrar sayısı ve CPU/geçen süre raporlanır. Bir tekrar geçersizse problem Avg./SD değeri verilmez; başarısız koşu sessizce dışlanmaz.
+## Overleaf kullanımı
 
-## Doğrulama kapsamı
-
-72 otomatik test; C kodundan elde edilmiş 560 referans örneği, ayrıca 40 örnekte çözücünün tamamladığı popülasyon ve rastgele sayı durumu karşılaştırması. Küçük gerçek problemlerde 6/6 optimum kontrolü. Bunlar bütün veri kümesinin nihai performans sonucu değildir.
-
-Makale: Souza, Boeres ve Moraes, “A robust algorithm based on Differential Evolution with local search for the Capacitated Vehicle Routing Problem”, Swarm and Evolutionary Computation 77 (2023), 101245. [DOI](https://doi.org/10.1016/j.swevo.2023.101245). [Yazar kodu](https://github.com/israelpereira55/CDELS).
+`report/overleaf/overleaf_rapor.zip` dosyasını Overleaf'te **New Project → Upload Project** ile yükle. Derleyici **XeLaTeX**, ana dosya **main.tex** olsun. Kapak İbrahim Emir Tosun / 23118080074 bilgileriyle doldurulmuştur. Gerekirse dosyanın başındaki `OgrenciAdi` ve `OgrenciNo` alanlarını düzenleyebilirsin. PDF 10 sayfadır. ZIP yalnız kaynak, rota görseli ve yönerge içerir; derleme günlükleri eklenmemiştir.
