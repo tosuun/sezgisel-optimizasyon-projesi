@@ -17,11 +17,11 @@ Ana karşılaştırma **41 problem × 10 tekrar**, ek karşılaştırma **6 fark
 
 | Klasör | İçerik |
 |---|---|
-| `configs/` | Özgün 90×10 planı ve tamamlanan 6×3 ek deney planı |
+| `configs/` | Özgün 90×10, tamamlanan 6×3 ve ayrı 90×10 Colab planı |
 | `data/` | CVRPLIB girdileri, referans çözümleri, veri listesi ve makale değerleri |
 | `src/` | Problem hesabı, operatörler, yerel arama, çözücü ve C hızlandırıcısı |
-| `tools/` | C ile toplu çalıştırma ve sonuç analizi |
-| `tests/` | 82 otomatik test ve sabit C referans çıktıları |
+| `tools/` | C ile toplu çalıştırma, Colab yedekleme ve sonuç analizi |
+| `tests/` | 86 otomatik test ve sabit C referans çıktıları |
 | `report/` | Tek doğrulama raporu ve yöntem kararları |
 | `sunum-web/` | İnternetsiz açılabilen tek dosyalık web sunumu ve düzenlenebilir `dist/` kaynakları |
 | `results/grafikler/` | Tek 3×2 rota figürü; makalede olmayan yardımcı grafikler kaldırılmıştır |
@@ -70,3 +70,15 @@ Kaynak: Souza, Boeres ve Moraes (2023), *A robust algorithm based on Differentia
 ## Overleaf kullanımı
 
 `report/overleaf/overleaf_rapor.zip` dosyasını Overleaf'te **New Project → Upload Project** ile yükle. Derleyici **XeLaTeX**, ana dosya **main.tex** olsun. Kapak İbrahim Emir Tosun / 23118080074 bilgileriyle doldurulmuştur. Gerekirse dosyanın başındaki `OgrenciAdi` ve `OgrenciNo` alanlarını düzenleyebilirsin. PDF 10 sayfadır. ZIP yalnız kaynak, rota görseli ve yönerge içerir; derleme günlükleri eklenmemiştir.
+
+## Colab üzerinde 90×10 deney
+
+[Colab notebook’u](colab_dogrulama.ipynb) hücrelerini sırayla çalıştır. GitHub’a gönderildikten sonra [Colab’da aç](https://colab.research.google.com/github/tosuun/sezgisel-optimizasyon-projesi/blob/main/colab_dogrulama.ipynb). CPU çalışma zamanı seç; GPU/TPU kullanılmaz. `CALISTIR = True`, bütün deney için `KOSU_SINIRI = None`; ilk kontrol için `1` kullanılır.
+
+`configs/colab_dogrulama.json`, aynı algoritma/nesil bütçesi ve 1–10 tohumlarıyla 90×10 yeni deneydir. Mac sonuçları bu deneye aktarılmaz. `tools/run_colab.py` hesaplamayı yerel Colab diskinde yapar, yaklaşık 120 saniyede bir ve normal kapanışta Drive / `CDELS-Colab/snapshots/` altına üç dönen ZIP yedeği yazar. Ani kapanışta son yedekten sonraki ilerleme kaybolabilir. Drive erişimi başarısızsa güvenli durdurma istenir.
+
+Notebook ilk Git commit’ini sabitler. Yeni oturumda önce eski oturumu sonlandır; aynı deneyi iki notebook’ta eşzamanlı çalıştırma. Uyumlu ortamda yedek geri yüklenir, tamamlanan koşular denetlenip atlanır ve ara kayıt varsa RNG/popülasyon korunur. Kod, veri, ayar, Python sürümü/mimarisi veya C ikili dosyası değişirse yeni kimlik oluşur; sonuçlar otomatik birleştirilmez. Bozuk yedekler bulunduğunda sessizce sıfırdan başlanmaz.
+
+Colab ortam politikası, geçici VM adını ve çekirdek sürümünü deney kimliğine katmaz; gerçek CPU, paketler ve bütün ortam bilgisi `sessions/` kayıtlarında saklanır. Donanım oturumlar arasında değişebildiği için süreler tek donanım karşılaştırması değildir. Eski profillerin kimlik politikası değiştirilmez. Yeni sonuçlar analiz hücresinde ayrı tablo ve rota grafiği üretir; Mac raporu/sunumu kendiliğinden güncellenmez.
+
+Colab’ın kesintisiz çalışma veya M5’ten yüksek hız garantisi yoktur. Ücretsiz çalışma zamanı uygunluğa göre en fazla 12 saat sürebilir; 900 koşu birden fazla oturum gerektirebilir. [Resmî Colab kullanım sınırları](https://research.google.com/colaboratory/faq.html).
