@@ -1,4 +1,2 @@
-# Python 3.12+; arama ve tablo hesabı standart kütüphaneyi kullanır.
-# Grafiklerin üretildiği ortamda kurulu sürüm:
-matplotlib==3.11.2
-# C hızlandırması ve C testleri için sistemde cc (Apple clang/GCC) gerekir.
+# Python 3.9+ (deneyler Python 3.12 ile uretilmistir) ve sistem C derleyicisi (cc).
+# Python kodu yalnizca standart kutuphaneyi kullanir; harici paket gerekmez.

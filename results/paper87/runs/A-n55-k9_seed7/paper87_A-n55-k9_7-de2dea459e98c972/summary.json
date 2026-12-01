@@ -1,0 +1,24 @@
+{
+  "experiment_id": "paper87_A-n55-k9_7-de2dea459e98c972",
+  "output_directory": "/Users/tosun/Desktop/2026-2027 Güz Dersler/Sezgisel Algoritmalar/proje/results/paper87/runs/A-n55-k9_seed7/paper87_A-n55-k9_7-de2dea459e98c972",
+  "profile_id": "paper87_A-n55-k9_7",
+  "planned_runs": 1,
+  "instance_count": 1,
+  "seeds": [
+    7
+  ],
+  "execution_ready": true,
+  "preflight_errors": [],
+  "baseline_changed_files": [],
+  "status": "completed",
+  "terminal_runs": 1,
+  "valid_runs": 1,
+  "no_feasible_solution_runs": 0,
+  "interrupted_attempts": 0,
+  "error_attempts": 0,
+  "pending_runs": 0,
+  "executed_this_invocation": 1,
+  "skipped_completed": 0,
+  "last_run": "A-n55-k9_seed7",
+  "updated_utc": "2026-11-24T14:16:14.975504+00:00"
+}

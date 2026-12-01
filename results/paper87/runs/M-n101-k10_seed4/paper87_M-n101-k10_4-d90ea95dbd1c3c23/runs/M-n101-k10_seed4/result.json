@@ -1,0 +1,462 @@
+{
+  "run_identity": {
+    "experiment_identity_sha256": "d90ea95dbd1c3c23a110a42bbddc0ba771957f16ca8c6b4ffef717b89efb57e7",
+    "name": "M-n101-k10",
+    "seed": 4,
+    "instance_sha256": "d1ed8bee7c05e777f7623e439a381f6d15c8a112adfca1e02406546ecf7aaa51",
+    "solution_sha256": "223fb976c09d29fb0d77e9195320ec28654266b803bc59499e4a40102d2ebdd4"
+  },
+  "run_id": "M-n101-k10_seed4",
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-11-24T19:35:34.516337+00:00",
+  "finished_utc": "2026-11-24T19:36:23.561058+00:00",
+  "profile_id": "paper87_M-n101-k10_4",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "instance": {
+    "name": "M-n101-k10",
+    "dimension": 101,
+    "n_customers": 100,
+    "capacity": 200,
+    "max_vehicles": 10
+  },
+  "reference": {
+    "routes": [
+      [
+        10,
+        12,
+        14,
+        16,
+        15,
+        19,
+        18,
+        17,
+        13
+      ],
+      [
+        43,
+        42,
+        41,
+        40,
+        44,
+        45,
+        46,
+        48,
+        51,
+        50,
+        52,
+        49,
+        47
+      ],
+      [
+        98,
+        96,
+        95,
+        94,
+        92,
+        93,
+        97,
+        100,
+        99
+      ],
+      [
+        91,
+        89,
+        88,
+        85,
+        84,
+        82,
+        83,
+        86,
+        87,
+        90
+      ],
+      [
+        75,
+        1,
+        2,
+        4,
+        6,
+        9,
+        11,
+        8,
+        7,
+        3,
+        5
+      ],
+      [
+        69,
+        68,
+        64,
+        61,
+        72,
+        80,
+        79,
+        77,
+        73,
+        70,
+        71,
+        76,
+        78,
+        81
+      ],
+      [
+        59,
+        60,
+        58,
+        56,
+        53,
+        54,
+        55,
+        57
+      ],
+      [
+        21,
+        22,
+        23,
+        26,
+        28,
+        30,
+        29,
+        27,
+        25,
+        24,
+        20
+      ],
+      [
+        32,
+        33,
+        31,
+        35,
+        37,
+        38,
+        39,
+        36,
+        34
+      ],
+      [
+        67,
+        66,
+        62,
+        74,
+        63,
+        65
+      ]
+    ],
+    "reported_cost": 820,
+    "recomputed_cost": 820,
+    "id_convention": "cvrplib",
+    "independent_audit": {
+      "valid": true,
+      "errors": [],
+      "distance": 820,
+      "route_loads": [
+        200,
+        160,
+        190,
+        170,
+        170,
+        200,
+        200,
+        170,
+        200,
+        150
+      ],
+      "used_vehicles": 10
+    }
+  },
+  "result": {
+    "best_routes": [
+      [
+        59,
+        60,
+        58,
+        56,
+        53,
+        54,
+        57,
+        55
+      ],
+      [
+        3,
+        99,
+        100,
+        97,
+        93,
+        92,
+        94,
+        95,
+        96,
+        98
+      ],
+      [
+        69,
+        68,
+        64,
+        61,
+        72,
+        80,
+        79,
+        77,
+        73,
+        70,
+        71,
+        76,
+        78,
+        81
+      ],
+      [
+        75,
+        1,
+        2,
+        4,
+        6,
+        9,
+        11,
+        8,
+        7,
+        5
+      ],
+      [
+        21,
+        22,
+        23,
+        26,
+        28,
+        30,
+        29,
+        27,
+        25,
+        24,
+        20
+      ],
+      [
+        47,
+        49,
+        52,
+        50,
+        51,
+        48,
+        45,
+        46,
+        44,
+        40,
+        41,
+        42,
+        43
+      ],
+      [
+        13,
+        17,
+        18,
+        19,
+        15,
+        16,
+        14,
+        12,
+        10
+      ],
+      [
+        67,
+        66,
+        62,
+        74,
+        63,
+        65
+      ],
+      [
+        34,
+        36,
+        39,
+        38,
+        37,
+        35,
+        31,
+        33,
+        32
+      ],
+      [
+        91,
+        89,
+        88,
+        85,
+        84,
+        82,
+        83,
+        86,
+        87,
+        90
+      ]
+    ],
+    "distance": 820,
+    "feasible": true,
+    "generations": 294,
+    "partial_generation_targets": 0,
+    "stop_reason": "known_optimum",
+    "seed": 4,
+    "parameters": {
+      "population_size": 300,
+      "mutation_factor": 0.7,
+      "crossover_rate": 0.7,
+      "penalty": 100,
+      "max_generations": 500000,
+      "known_optimum": 820,
+      "time_limit_seconds": null,
+      "implementation_protocol": "author_flow_9c605e3_safe"
+    },
+    "elapsed_seconds": 49.02440833300352,
+    "cpu_seconds": 48.867948000000005,
+    "time_limit_overshoot_seconds": 0,
+    "resumed_from_checkpoint": false,
+    "execution_history": [
+      {
+        "backend": "native_c_v1",
+        "elapsed_seconds": 49.02440833300352,
+        "cpu_seconds": 48.867948000000005
+      }
+    ],
+    "execution_backend": "native_c_v1"
+  },
+  "independent_audit": {
+    "valid": true,
+    "errors": [],
+    "distance": 820,
+    "route_loads": [
+      200,
+      200,
+      200,
+      160,
+      170,
+      160,
+      200,
+      150,
+      200,
+      170
+    ],
+    "used_vehicles": 10
+  },
+  "gap_percent": 0.0,
+  "best_routes_original_node_ids": [
+    [
+      60,
+      61,
+      59,
+      57,
+      54,
+      55,
+      58,
+      56
+    ],
+    [
+      4,
+      100,
+      101,
+      98,
+      94,
+      93,
+      95,
+      96,
+      97,
+      99
+    ],
+    [
+      70,
+      69,
+      65,
+      62,
+      73,
+      81,
+      80,
+      78,
+      74,
+      71,
+      72,
+      77,
+      79,
+      82
+    ],
+    [
+      76,
+      2,
+      3,
+      5,
+      7,
+      10,
+      12,
+      9,
+      8,
+      6
+    ],
+    [
+      22,
+      23,
+      24,
+      27,
+      29,
+      31,
+      30,
+      28,
+      26,
+      25,
+      21
+    ],
+    [
+      48,
+      50,
+      53,
+      51,
+      52,
+      49,
+      46,
+      47,
+      45,
+      41,
+      42,
+      43,
+      44
+    ],
+    [
+      14,
+      18,
+      19,
+      20,
+      16,
+      17,
+      15,
+      13,
+      11
+    ],
+    [
+      68,
+      67,
+      63,
+      75,
+      64,
+      66
+    ],
+    [
+      35,
+      37,
+      40,
+      39,
+      38,
+      36,
+      32,
+      34,
+      33
+    ],
+    [
+      92,
+      90,
+      89,
+      86,
+      85,
+      83,
+      84,
+      87,
+      88,
+      91
+    ]
+  ],
+  "metadata_file": "../../metadata.json"
+}

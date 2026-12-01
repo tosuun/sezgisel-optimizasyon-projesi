@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-10-30",
+  "instance_manifest": "data/paper90_instances.json",
+  "instances": [
+    "P-n60-k10"
+  ],
+  "instance_count": 1,
+  "group_counts": {
+    "P": 1
+  },
+  "algorithm": {
+    "population_size_rule": "3 * n_customers_excluding_depot",
+    "mutation_factor": 0.7,
+    "crossover_rate": 0.7,
+    "strategy": "rand/1/exp",
+    "penalty": 100,
+    "distance_rule": "floor(euclidean_distance + 0.5)",
+    "parameter_grid_search": false,
+    "implementation_protocol": "author_flow_9c605e3_safe"
+  },
+  "known_optimum_early_stop": true,
+  "solution_id_convention": "cvrplib",
+  "seed_order": "ascending",
+  "instance_order": "n_customers_then_name_ascending",
+  "source_baseline_sha256": {
+    "problem.py": "99df131b501e9fbf3bcf0663b918adcf31136fb8f12d3cbf050f53cff9c9ff43",
+    "operators.py": "b41313d3c6f19c096f324c0c91fb5eb6603ec796b7074167f6c31a691248d7b1",
+    "local_search.py": "b2c9ab92451007be2f0780b38c52798582adb98adc5d8c8aea5eae131fe7811d",
+    "solver.py": "158c6b3a321e545e70892e92a34bd25b6523623e91ce9c7f21394eca95dfcd93",
+    "instance_io.py": "582939d75680d962cf49ff3bedeccd4432c3d77a19977bc410887490c7acf686",
+    "run_pilot.py": "ff5de46a361352134484093e0cebf9bac04599aea1114a343eed9c7c9aee4462",
+    "run_experiments.py": "5d97bcb7e90909fa23bdd0a643e197feb3b2d926169f0e751429bed8c403eaef"
+  },
+  "environment_baseline_python": "3.12.14",
+  "require_one_consistent_environment_per_experiment": true,
+  "source_and_config_hash_must_be_recorded_per_run": true,
+  "overwrite_completed_runs": false,
+  "resume_key": [
+    "profile_sha256",
+    "instance_sha256",
+    "seed",
+    "source_sha256"
+  ],
+  "record_no_feasible_solution_and_errors": true,
+  "abort_batch_on_invariant_or_independent_cost_mismatch": true,
+  "execution_ready": true,
+  "profile_id": "paper87_P-n60-k10_7",
+  "purpose": "public_author_code_flow_with_paper_budget_and_documented_safety_fixes",
+  "seeds": [
+    7
+  ],
+  "repeat_count": 1,
+  "planned_run_count": 1,
+  "max_generations_by_group": {
+    "A": 200000,
+    "B": 200000,
+    "P": 200000,
+    "E": 200000,
+    "F": 200000,
+    "M": 500000
+  },
+  "time_limit_seconds": null,
+  "time_limit_semantics": "Soft limit checked after initialization and between completed targets; active target finishes; cumulative active time and overshoot recorded.",
+  "do_not_pool_with_full_profile_results": true,
+  "required_stop_reasons": [
+    "known_optimum",
+    "max_generations"
+  ],
+  "prepared_stage": "author_alignment_verified_2026-10-30",
+  "checkpoint_interval_seconds": 5,
+  "runner_schema_version": 1,
+  "resume_policy": "same identity; interrupted targets resume from last committed RNG/population; completed runs skipped; errors retained",
+  "execution_gates_satisfied": [
+    "author_operator_differential_tests_passed",
+    "small_instances_reach_published_optima",
+    "checkpoint_resume_verified",
+    "cpu_and_elapsed_time_recorded_separately"
+  ],
+  "seed_provenance": "Explicit Python convention 1..10; paper says first ten integers without an explicit list; exact published RNG stream is not established.",
+  "author_reference_commit": "9c605e3283cac03d0605128dc05cb3cd180411bb",
+  "pending_execution_gates": []
+}

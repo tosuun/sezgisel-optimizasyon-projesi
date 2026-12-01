@@ -1,15 +1,19 @@
 """Çoklu tekrar istatistikleri, bağımsız denetim ve makale tablo anlamları."""
 
 from copy import deepcopy
+import csv
 import importlib.util
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
+sys.path.insert(0, str(ROOT / 'tools'))
+import deney
 spec = importlib.util.spec_from_file_location('analysis_tool', ROOT / 'tools/analiz.py')
 analysis = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(analysis)
@@ -84,56 +88,39 @@ class AnalysisTests(unittest.TestCase):
         self.assertGreater(row['std'], 0)
         self.assertEqual(row['optimum_runs'], 2)
         self.assertFalse(row['all_optimum'])
-        table = analysis.comparison_tables(data)
-        self.assertIn('| A | 1/1 | 1/1 | 0/1 | 1/1 |', table)
-        self.assertIn('3 tekrar', table)
         for field in ['gap_best', 'gap_avg']:
             self.assertEqual(sum(interval[field] for interval in data['histogram']), 2)
 
-    def test_submission_tables_keep_main_and_extra_results_separate(self):
-        main=analysis.analyze(self.experiment)
-        extra=deepcopy(main)
-        extra['instances'][0]['avg']+=7
-        text=analysis.submission_tables(main,extra)
-        self.assertIn('Ana: 2 problem × 3 tekrar',text)
-        self.assertIn('Ek: 2 problem × 3 tekrar',text)
-        self.assertIn('| Ana | A-n32-k5 |',text)
-        self.assertIn('| Ek | A-n32-k5 |',text)
-        self.assertIn(analysis.format_number(extra['instances'][0]['avg']),text)
-        for number in range(6,13):self.assertIn(f'Tablo {number}',text)
-        self.assertIn('Şekil 6 ve Tablo 4–5',text)
-        self.assertIn('yeniden üretilmemiştir',text)
-        self.assertEqual(main['instances'][0]['avg']+7,extra['instances'][0]['avg'])
+    def test_final_scope_keeps_all_small_instances_and_one_m_instance(self):
+        manifest = analysis.read_json(ROOT / self.config['instance_manifest'])
+        entries = {entry['name']: entry for entry in manifest['instances']}
+        profile = analysis.read_json(ROOT / 'configs/dogrulama.json')
+        names = deney.selected_instances({'entries': entries, 'config': profile})
+        self.assertEqual(len(names), 65)
+        self.assertEqual(set(names), {n for n, e in entries.items() if e['dimension'] <= 63} | {'M-n101-k10'})
+        self.assertEqual(len(names) * len(profile['seeds']), 650)
 
-    def test_route_panels_use_measured_solutions_and_mark_missing_groups(self):
-        main=analysis.analyze(self.experiment)
-        panels=analysis.paper_route_panels([('Ana',main)])
-        self.assertEqual(len(panels),6)
-        available=[p for p in panels if p['available']]
-        self.assertEqual({p['name'] for p in available},{'A-n32-k5','P-n16-k8'})
-        for panel in available:
-            run=next(r for r in main['runs'] if r['name']==panel['name'] and r['seed']==panel['seed'])
-            self.assertEqual(panel['routes'],run['routes'])
-            self.assertEqual(panel['distance'],run['distance'])
-        self.assertEqual({p['group'] for p in panels if not p['available']},set('BEFM'))
-        self.assertFalse(next(p for p in available if p['group']=='P')['same_paper_instance'])
+    def test_csv_uses_only_selected_complete_seed_sets(self):
+        data = analysis.analyze(self.experiment)
+        entries = analysis.read_json(ROOT / self.config['instance_manifest'])['instances']
+        prepared = {'entries': {e['name']: e for e in entries}, 'config': self.config}
+        records = {(r['name'], r['seed']): r for r in data['runs']}
+        path = self.directory / 'comparison.csv'
+        with patch.object(deney, 'COMPARISON', path):
+            deney.write_comparison(prepared, ['P-n16-k8'], records)
+            original = path.read_bytes()
+            with path.open() as source:
+                row, = csv.DictReader(source)
+            self.assertEqual((row['kapsam'], row['name'], row['repeat_count']), ('ana', 'P-n16-k8', '3'))
+            del records['P-n16-k8', 43]
+            with self.assertRaises(KeyError):
+                deney.write_comparison(prepared, ['P-n16-k8'], records)
+            self.assertEqual(path.read_bytes(), original)
 
     def test_incomplete_experiment_refused(self):
         self.result_path().unlink()
         with self.assertRaisesRegex(ValueError, '5/6'):
             analysis.analyze(self.experiment)
-
-    def test_extra_native_runs_do_not_claim_imported_python_results_or_reduced_generation_budget(self):
-        data=analysis.analyze(self.experiment)
-        data['config'].update(time_limit_seconds=None,max_generations_by_group={g:500000 if g=='M' else 200000 for g in 'ABPEFM'})
-        data['environment']['arithmetic_backend']={'backend':'native_c_v1'}
-        data['summary']['seconds_by_backend']={'python':0,'native_c_v1':10}
-        text=analysis.comparison_tables(data)
-        self.assertIn('yalnız tekrar sayısı daha azdır',text)
-        self.assertIn('eski koşulardan sonuç aktarılmamıştır',text)
-        self.assertNotIn('Önceki Python sonuçları kaynak kaydıyla aktarılmıştır',text)
-        data['summary']['seconds_by_backend']['python']=5
-        self.assertIn('Önceki Python sonuçları kaynak kaydıyla aktarılmıştır',analysis.comparison_tables(data))
 
     def test_partial_scope_matches_paper_only_on_fully_repeated_problems(self):
         self.result_path().unlink()
@@ -147,11 +134,6 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(data['partial_instances'][0]['repeat_count'], 2)
         self.assertEqual(data['summary']['paper_best_optimum'], 1)
         self.assertEqual(len(data['snapshot']['terminal_result_files']), 5)
-        text = analysis.comparison_tables(data)
-        self.assertIn('Sınırlı doğrulama kapsamı', text)
-        self.assertIn('5/6 tamamlanmış', text)
-        self.assertIn('genellenemez', text)
-        self.assertIn('Eksik tekrarlı problemler', text)
         self.assertEqual(sum(row['gap_best'] for row in data['histogram']), 1)
 
     def test_partial_scope_keeps_failed_completed_run_in_main_comparison(self):
@@ -209,28 +191,6 @@ class AnalysisTests(unittest.TestCase):
         self.assertIsNone(data['summary']['mean_gap_avg'])
         self.assertEqual(data['summary']['no_feasible_solution_runs'], 1)
         self.assertEqual(data['histogram'][-1]['gap_avg'], 1)
-
-    def test_time_label_uses_config_and_no_limit_is_supported(self):
-        data = analysis.analyze(self.experiment)
-        for limit, expected in [(37, '37 s (yumuşak)'), (None, 'Sınır yok')]:
-            data['config']['time_limit_seconds'] = limit
-            self.assertIn(expected, analysis.comparison_tables(data))
-
-    def test_paper_budget_and_cpu_table_column_counts_are_reported_correctly(self):
-        self.assertTrue(analysis.paper_budget_matches(analysis.read_json(ROOT/'configs/dogrulama.json')))
-        data = analysis.analyze(self.experiment)
-        self.assertFalse(analysis.paper_budget_matches(data['config']))
-        text = analysis.comparison_tables(data)
-        self.assertIn('sınırlı bütçeli ön deney', text)
-        for line in text.split('## Tablo 12')[1].splitlines():
-            if line.startswith('|'):
-                self.assertEqual(line.count('|'), 6)
-        data['config'].update(repeat_count=10,time_limit_seconds=None,
-                             max_generations_by_group={group:500000 if group=='M' else 200000 for group in 'ABPEFM'})
-        text = analysis.comparison_tables(data)
-        self.assertIn('Her iki tarafta da problem başına 10 tekrar', text)
-        self.assertIn('bildirilen deney bütçesiyle eşleştirilmiştir', text)
-        self.assertNotIn('bu sınırlı bütçeli ön deney', text)
 
 
 if __name__ == '__main__':

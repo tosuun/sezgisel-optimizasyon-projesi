@@ -23,25 +23,20 @@ htmlcov/
 ._*
 Thumbs.db
 
-# Yeniden üretilebilir büyük ara kayıtlar ve çalışma günlükleri
-# Nihai result.json, metadata.json, preflight.json ve summary.json takip edilir.
-/results/experiments/**/checkpoint.json
-/results/experiments/**/attempt_*.json
-/results/experiments/**/events.jsonl
-/results/experiments/**/lock.json
+# Yerel ara kayıtlar, çalışma günlükleri ve süreç ayarı
+/results/**/checkpoint.json
+/results/**/attempt_*.json
+/results/**/events.jsonl
+/results/**/runner.log
+/results/**/lock.json
+/results/paper87/workers.json
 
-# Sunum dosyaları ve kişisel sunum notları
-/sunum/
+# Performans ölçümleri ve 65 problemin dışında kalan paralel koşular
+/results/paper87/benchmark/
+/results/paper87/runs/A-n64-k9_seed*/
+/results/paper87/runs/F-n135-k7_seed*/
+/results/paper87/runs/M-n121-k7_seed*/
 
 # Yerel C derleme çıktıları
 *.so
 *.dylib
-
-# Yerel LaTeX derleme ara dosyaları
-/report/overleaf/*.aux
-/report/overleaf/*.log
-/report/overleaf/*.out
-/report/overleaf/*.toc
-/report/overleaf/*.fls
-/report/overleaf/*.fdb_latexmk
-/report/overleaf/*.synctex.gz

@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Türkçe ve temel paketler (Overleaf pdfLaTeX uyumlu) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage[a4paper,left=2.1cm,right=2.1cm,top=2.1cm,bottom=2.1cm]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal]{hyperref}
+
+% --- Renk paleti ---
+\definecolor{navy}{HTML}{0E222B}
+\definecolor{teal}{HTML}{0B7A75}
+\definecolor{rust}{HTML}{C44D34}
+\definecolor{slate}{HTML}{4B6069}
+\definecolor{softbg}{HTML}{F4F7F6}
+\definecolor{rulecol}{HTML}{D2D7D5}
+
+% --- Tipografi ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\linespread{1.06}
+
+\titleformat{\section}
+  {\large\bfseries\color{navy}}
+  {\thesection.}{0.45em}{}[\vspace{2pt}{\color{teal}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{teal}}
+  {\thesubsection.}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2.5pt}
+
+\captionsetup{font=small,labelfont={bf,color=navy},skip=4pt}
+
+% --- Üst ve alt bilgi ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate} BM368 -- Sezgisel Optimizasyon Algoritmaları}
+\fancyhead[R]{\footnotesize\color{slate} CDELS Doğrulama Raporu}
+\fancyfoot[L]{\footnotesize\color{slate} İbrahim Emir Tosun (23118080074)}
+\fancyfoot[R]{\footnotesize\color{slate} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ==================== BAŞLIK BLOĞU ====================
+\begin{center}
+  {\footnotesize\bfseries\color{teal} BM368 -- SEZGİSEL OPTİMİZASYON ALGORİTMALARI DOĞRULAMA RAPORU}\\[5pt]
+  {\LARGE\bfseries\color{navy} Kapasiteli Araç Rotalama Probleminde CDELS Sonuçlarının Deneysel Doğrulanması}\\[7pt]
+  {\large\bfseries İbrahim Emir Tosun}\quad {\normalsize\color{slate} Okul No: \texttt{23118080074}}\\[3pt]
+  {\small\color{slate} Doğrulanan Makale: I. P. Souza, M. C. S. Boeres ve R. E. N. Moraes (2023), \emph{Swarm and Evolutionary Computation}, 77, 101245}
+\end{center}
+
+\vspace{1pt}
+\noindent{\color{teal}\rule{\linewidth}{1.1pt}}
+\vspace{3pt}
+
+% ==================== ÖZET ====================
+\begin{center}
+\fcolorbox{rulecol}{softbg}{%
+\begin{minipage}{0.96\linewidth}
+\vspace{3pt}
+\textbf{\color{navy}Özet.} Bu çalışmanın amacı, Souza, Boeres ve Moraes'in (2023)~\cite{souza2023} Kapasiteli Araç Rotalama Problemi (CVRP) için yayımladığı CDELS (\emph{Combinatorial Differential Evolution with Local Search}) sonuçlarını bağımsız bir uygulama ile yeniden üretmek ve doğrulamaktır. Yöntem Python'da sıfırdan uygulanmış, yazarların açık kaynak C referans kodu (\texttt{commit 9c605e3}) ile 560 diferansiyel test senaryosunda birebir hizalanmış ve yerel arama adımları C ile hızlandırılmıştır (7,5$\times$ hızlanma). Altı CVRPLIB grubundan (\texttt{A, B, P, E, F, M}) seçilen 65 örnekte 10'ar bağımsız tohumla toplam \textbf{650 tam koşu} (ek 4 büyük örnekte 13 kısmi koşu ile toplam 663 koşu) yürütülmüş ve tüm rotalar ham koordinatlardan bağımsız olarak denetlenmiştir. \textbf{650 koşunun tamamı (\%100)} bilinen optimum mesafeye ulaşmıştır: en iyi mesafe 65/65 örnekte makaleyle tam eşleşmiş, ortalama mesafe ise 64 örnekte birebir eşit çıkarken \texttt{P-n55-k10} örneğinde makaledeki 694,1 değerine karşılık 694,0 (\%0,014 daha iyi) olarak elde edilmiştir.
+\vspace{3pt}
+\end{minipage}}
+\end{center}
+
+% ==================== 1. AMAÇ VE PROBLEM ====================
+\section{Amaç, Problem ve Doğrulanan Yöntem (CDELS)}
+
+Kapasiteli Araç Rotalama Problemi (CVRP)~\cite{dantzig1959}, tam ve yönsüz bir graf $G=(V,E)$ üzerinde depo $c_0$'dan çıkan en fazla $K$ özdeş ve $Q$ kapasiteli araçla, talepleri $q_i \ge 0$ olan $N$ müşteriye tam olarak birer kez hizmet verip toplam mesafeyi en küçüklemeyi hedefler. Problem NP-zor yapıdadır~\cite{lenstra1981}. İkili karar değişkeni $x_{ij}^k \in \{0,1\}$ ($k$ aracının $c_i$'den $c_j$'ye gitmesi) ile amaç fonksiyonu ve temel kısıtlar şu şekildedir:
+\begin{equation}
+\min \sum_{k=1}^{K}\sum_{i=0}^{N}\sum_{j=0}^{N} d_{ij}\,x_{ij}^{k}, \qquad
+\text{kısıtlar:}\quad
+\sum_{k,i} x_{ij}^{k} = \sum_{k,j} x_{ij}^{k} = 1\;\;(\forall i,j \ge 1),\quad
+\sum_{j=0}^{N} q_j \sum_{i=0}^{N} x_{ij}^{k} \le Q.
+\label{eq:cvrp}
+\end{equation}
+Mesafeler TSPLIB95 standardına göre $d_{ij}=\lfloor\sqrt{(x_i-x_j)^2+(y_i-y_j)^2}+0{,}5\rfloor$ biçiminde yuvarlanır~\cite{tsplib95}.
+
+Klasik Diferansiyel Evrim (DE)~\cite{storn1997} sürekli uzay için geliştirildiğinden, önceki çalışmalarda (ör. DELS~\cite{teoh2015}) ondalıklı vektörler müşteri sırasına dönüştürülüyordu. Ancak müşteri kimlik numaraları rastgele olduğundan küçük sayısal değişiklikler haritada alakasız sıçramalara yol açmaktadır. Souza vd. (2023)~\cite{souza2023} bu sorunu aşmak için doğrudan $K$ satırlık rota matrisi üzerinde çalışan \textbf{CDELS} algoritmasını önermiştir:
+\begin{itemize}[leftmargin=1.3em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Konum tabanlı ayrık operatörler:} Hem mutasyon ($m=\lceil (N/2)F\rceil$ adım, $O(N)$) hem de üstel çaprazlama (\texttt{rand/1/exp}, $O(N)$), referans bireydeki müşteri konumlarını takas veya sona ekleme (\texttt{PerturbationMove}, $O(1)$) yoluyla hedefe aktarır.
+  \item \textbf{Üç aşamalı yerel arama ($O(N^2)$):} Çaprazlamadan çıkan her aday, seçime girmeden önce \emph{Swapping}, \emph{Strong Drop One Point} ve kapasite aşımı varsa \emph{Drop One Point Infeasible} onarım adımlarından geçirilir.
+  \item \textbf{Açgözlü seçim ve ceza:} Kapasite aşan bireylere $\text{Penalty}=100$ eklenir; iyi alt-rotaları koruyabilmek için evrimde kalabilirler ancak en iyi çözüm arşivi yalnızca geçerli planları saklar. Bir neslin karmaşıklığı $O(NP \times N^2)$'dir.
+\end{itemize}
+Makaledeki kalibrasyon doğrultusunda tüm doğrulama deneylerinde \texttt{rand/1/exp}, $F=0{,}7$, $CR=0{,}7$, $NP=3N$ (depo hariç), $\text{Penalty}=100$ ve \texttt{MaxGen} $= 200.000$ (Set M'de $500.000$) veya bilinen optimuma (BKS) ulaşınca erken durma ayarları kullanılmıştır~\cite{souza2023}.
+
+% ==================== 2. UYGULAMA VE DOĞRULAMA PROTOKOLÜ ====================
+\section{Uygulama, Yazar Kodu Hizalaması ve Denetim Altyapısı}
+
+Algoritma Python 3.12 üzerinde modüler biçimde (\texttt{src/problem.py}, \texttt{operators.py}, \texttt{local\_search.py}, \texttt{solver.py}) sıfırdan uygulanmıştır. Yeniden üretimin güvenilirliğini sağlamak için üç katmanlı bir doğrulama protokolü kurulmuştur:
+
+\subsection{Makale Sözde Kodu ile Yazar C Kodu Hizalaması}
+Yazarların yayımladığı açık kaynak C referans kodu (\texttt{commit 9c605e3}) incelenerek makale sözde kodundan ayrılan üç temel uygulama ayrıntısı saptanmış ve uygulamamız bu akışa hizalanmıştır (Tablo~\ref{tab:align}). Bu hizalama \texttt{tests/test\_author\_alignment.py} içinde derlenmiş C kodundan alınan \textbf{400 yerel arama + 160 operatör/nesil} senaryosunda (toplam \textbf{560 diferansiyel test}) aynı kontrollü rastgele sayı akışıyla sınanmış; üretilen tüm rotalar, maliyetler ve RNG çağrı sayıları \%100 eşleşmiştir.
+
+\begin{table}[ht]
+\centering
+\caption{Makale sözde kodu ile yazarın C referans kodu (\texttt{9c605e3}) arasındaki temel farklar.}
+\label{tab:align}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+\textbf{Bileşen} & \textbf{Makale Sözde Kodu} & \textbf{Yazarın C Kodu ve Uygulamamız} \\
+\midrule
+Takas Yerel Araması & En yüksek iyileştirmeyi (\emph{best-improvement}) seçer. & İlk iyileştiren takası (\emph{first-improvement}) hemen uygular ve aynı konumdan taramayı sürdürür. \\
+Elit Birey Koruması & Tüm hedeflerde aynı açgözlü seçim tarif edilir. & En iyi geçerli hedefin geçersiz bir adayla silinmesi engellenir (\texttt{protect\_target}). \\
+Adım Sayımı ve Güvenlik & Depo hariç tavan yuvarlama ve tekrarsız seçim yazılır. & C kodundaki sayım akışı hizalandı; boş rota takılma ve eski tampon riskleri güvenli hâle getirildi. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{C ile Hızlandırma, Paralel Çalıştırma ve Bağımsız Denetim}
+Hesaplama zamanının büyük bölümü $O(N^2)$ takas ve taşıma yerel aramalarında harcandığından, yalnızca bu iki deterministik arama \texttt{src/search\_native.c} içinde C diline (\texttt{-O3}) taşınıp \texttt{ctypes} ile Python'a bağlanmıştır. Rastgele sayı üretimi Python'da kaldığından iki uygulama arasında bit-düzeyinde eşdeğerlik korunmaktadır (500 rastgele planda \texttt{test\_native.py} ile doğrulandı):
+\begin{itemize}[leftmargin=1.3em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{C Hızlandırması:} \texttt{A-n32-k5} (30 nesil, tohum 1) üzerinde saf Python \textbf{3,724 s}, C hızlandırmalı çalışma \textbf{0,497 s} sürmüş (\textbf{7,5$\times$ hızlanma}) ve birebir aynı rota üretilmiştir.
+  \item \textbf{Paralel Ölçeklenme:} \texttt{B-n57-k7} üzerinde 4 tohumun toplam süresi 1 süreçte \textbf{395,8 s}, 2 süreçte \textbf{258,1 s} (1,53$\times$) ve 4 süreçte \textbf{168,3 s} (\textbf{2,35$\times$}) ölçülmüştür.
+  \item \textbf{Bağımsız Denetim ve Testler:} \texttt{tools/analiz.py}, her koşunun kaynak kod, profil, \texttt{.vrp} ve \texttt{.sol} SHA-256 özetlerini denetler; bulunan rotaları ham koordinatlardan yeniden ölçerek müşteri tekilliği, araç sayısı ($\le K$), kapasite ($\le Q$) ve TSPLIB95 mesafesini doğrular. Proje genelinde \textbf{79/79 birim testi} 2,05 s içinde eksiksiz geçmektedir.
+\end{itemize}
+
+% ==================== 3. DENEY KAPSAMI VE SONUÇLAR ====================
+\section{Deney Kapsamı ve Doğrulama Sonuçları}
+
+Makalede 6 CVRPLIB veri grubundan toplam 90 örnek yer almaktadır~\cite{augerat1995,christofides1969,fisher1994,christofides1979}: \textbf{A} (rastgele), \textbf{B} (kümeli), \textbf{P} (modifiye sıkı kapasiteli), \textbf{E} (klasik rastgele), \textbf{F} (gerçek hayat) ve \textbf{M} (büyük kümeli ağlar). Hesaplama bütçesine göre ana kapsamda depo dâhil en fazla 63 düğümlü \textbf{64 örneğin tamamı}, altıncı grubu da görmek için ek olarak 100 müşterili \texttt{M-n101-k10} seçilmiştir. Her örnek 1--10 arası 10 bağımsız tohumla koşturularak toplam \textbf{650 tam koşu} (412 saf Python, 237 C hızlandırmalı, 1 kesintisiz Python$\to$C ara kayıt geçişi; 1.037.687 nesil; 21,75 CPU saati) tamamlanmıştır. Ayrıca kalan 25 büyük örnekten 4'ünde (\texttt{A-n64-k9}: 6, \texttt{E-n76-k10}: 3, \texttt{F-n72-k4}: 3, \texttt{F-n135-k7}: 1) \textbf{13 kısmi koşu} daha yapılmıştır.
+
+\begin{table}[ht]
+\centering
+\caption{Altı CVRPLIB grubunda doğrulama özeti (65 problem $\times$ 10 tohum = 650 tam koşu).}
+\label{tab:groups}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\linewidth}{@{}lXrrrrrr@{}}
+\toprule
+\textbf{Grup} & \textbf{Veri Kümesi Özelliği} & \textbf{Örnek} & \textbf{Koşu} & \textbf{En İyi} & \textbf{Ort. Sonuç} & \textbf{Med. Nesil} & \textbf{Ort. CPU} \\
+\midrule
+\texttt{A} & Augerat (Rastgele) & 23 / 27 & 230 & 23 / 23 & 23 / 23 & 122 & 136,6 s \\
+\texttt{B} & Augerat (Kümeli) & 18 / 23 & 180 & 18 / 18 & 18 / 18 & 91 & 125,7 s \\
+\texttt{P} & Augerat (Modifiye) & 17 / 22 & 170 & 17 / 17 & 16 eşit, 1 iyi* & 46 & 137,1 s \\
+\texttt{E} & Christofides \& Eilon & 5 / 10 & 50 & 5 / 5 & 5 / 5 & 15 & 3,1 s \\
+\texttt{F} & Fisher (Gerçek Hayat) & 1 / 3 & 10 & 1 / 1 & 1 / 1 & 58 & 12,3 s \\
+\texttt{M} & Christofides (Büyük) & 1 / 5 & 10 & 1 / 1 & 1 / 1 & 543 & 68,1 s \\
+\midrule
+\textbf{Toplam} & \textbf{6 Veri Grubu (\%72,2)} & \textbf{65 / 90} & \textbf{650} & \textbf{65 / 65} & \textbf{65 / 65} & \textbf{90} & \textbf{120,5 s} \\
+\bottomrule
+\multicolumn{8}{@{}l}{\footnotesize * \texttt{P-n55-k10}: Makale ortalaması 694,1 (9/10 optimum), bu çalışmada 694,0 (10/10 optimum). Tüm 650 koşuda $\sigma = 0$.}
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Altı veri grubundan seçili 10 örnekte makale~\cite{souza2023} ve bu çalışmanın birebir karşılaştırması.}
+\label{tab:selected}
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Makale (CDELS)}} & \multicolumn{2}{c}{\textbf{Bu Çalışma}} & & \multicolumn{2}{c}{\textbf{Ort. Süre (s)}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){8-9}
+\textbf{Örnek} & \textbf{BKS} & \textbf{En İyi} & \textbf{Ort.} & \textbf{En İyi} & \textbf{Ort.} & \textbf{Opt.} & \textbf{Makale (C)} & \textbf{Bizim CPU} \\
+\midrule
+\texttt{P-n19-k2}   & 212  & 212  & 212,0 & 212  & 212,0 & 10/10 & 0,01   & 0,08 \\
+\texttt{E-n30-k3}   & 534  & 534  & 534,0 & 534  & 534,0 & 10/10 & 0,05   & 1,56 \\
+\texttt{A-n32-k5}   & 784  & 784  & 784,0 & 784  & 784,0 & 10/10 & 0,05   & 2,77 \\
+\texttt{B-n38-k6}   & 805  & 805  & 805,0 & 805  & 805,0 & 10/10 & 0,20   & 7,95 \\
+\texttt{F-n45-k4}   & 724  & 724  & 724,0 & 724  & 724,0 & 10/10 & 0,21   & 12,30 \\
+\texttt{B-n50-k8}   & 1312 & 1312 & 1312,0 & 1312 & 1312,0 & 10/10 & 33,77  & 1046,84 \\
+\texttt{P-n55-k10}  & 694  & 694  & 694,1 & 694  & \textbf{694,0} & 10/10 & 266,15 & 575,35 \\
+\texttt{A-n63-k10}  & 1314 & 1314 & 1314,0 & 1314 & 1314,0 & 10/10 & 203,67 & 2275,81 \\
+\texttt{B-n63-k10}  & 1496 & 1496 & 1496,0 & 1496 & 1496,0 & 10/10 & 151,06 & 894,56 \\
+\texttt{M-n101-k10} & 820  & 820  & 820,0 & 820  & 820,0 & 10/10 & 19,47  & 68,10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tablo~\ref{tab:groups} ve Tablo~\ref{tab:selected}'de görüldüğü gibi, seçili 65 örnekteki \textbf{650 koşunun tamamı (\%100)} bilinen optimuma ulaşmış ($\sigma=0$) ve 4 büyük örnekteki 13 kısmi koşu da (\texttt{F-n135-k7} = 1162 dâhil) optimumu bularak toplamda \textbf{663/663} başarı elde edilmiştir. En iyi mesafe 65/65, ortalama mesafe ise 64/65 örnekte makaleyle birebir eşleşmiştir. Tek fark olan \texttt{P-n55-k10} örneğinde makale 694,1 (9/10 optimum), bu çalışma ise 694,0 (10/10 optimum) bulmuştur; \%0,014 büyüklüğündeki bu olumlu fark Python ile C arasındaki farklı rastgele sayı akışına bağlı doğal bir stokastik varyasyondur. Süre açısından saf Python ile çözülen 41 örnekte makalenin saf C süresine göre medyan 33,6$\times$ olan fark, C hızlandırmalı 23 örnekte medyan \textbf{6,1$\times$}'e (\texttt{P-n55-k10}'da 2,2$\times$, \texttt{M-n101-k10}'da 3,5$\times$) inmiştir.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[t]{0.50\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=5.0cm,
+  xlabel={Nesil -- \texttt{A-n32-k5}, Tohum 1},
+  ylabel={En İyi Geçerli Mesafe},
+  xmin=0, xmax=82, ymin=781, ymax=821,
+  xtick={0,10,20,30,40,50,60,70,78},
+  ytick={784,790,800,810,820},
+  grid=major, grid style={draw=rulecol!60},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize\color{navy}},
+  clip=false
+]
+\addplot[teal, dashed, thick] coordinates {(0,784) (82,784)};
+\addplot[teal, very thick, const plot] coordinates {
+  (1,816) (2,813) (4,812) (8,805) (9,797) (11,795) (13,786) (77,786) (78,784)
+};
+\addplot[only marks, mark=*, mark size=2pt, rust] coordinates {(13,786)};
+\addplot[only marks, mark=*, mark size=2.2pt, teal] coordinates {(78,784)};
+\node[font=\scriptsize\color{rust}, anchor=south] at (axis cs:45,787) {Yerel plato (786, 65 nesil)};
+\node[font=\scriptsize\bfseries\color{teal}, anchor=south east] at (axis cs:78,793) {Nesil 78: Optimum 784};
+\draw[->, teal, thick] (axis cs:68,793) -- (axis cs:77.2,784.8);
+\node[font=\scriptsize\color{navy}, draw=rulecol, fill=softbg, rounded corners=2pt, align=left, anchor=north west] at (axis cs:14,819) {Nesil 0 $\to$ 1: 1624 $\to$ 816\\(-\%49,8 yerel arama inişi)};
+\end{axis}
+\end{tikzpicture}
+\caption{\texttt{A-n32-k5} (Tohum 1) gerçek yakınsama eğrisi.}
+\label{fig:conv}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.046]
+  \draw[step=20, rulecol!55, very thin] (0,0) grid (100,100);
+  \draw[teal, line width=1.1pt] (82,76)--(61,62)--(57,69)--cycle;
+  \draw[rust, line width=1.1pt] (82,76)--(98,52)--(96,44)--(88,51)--(85,60)--cycle;
+  \draw[blue!65!black, line width=1.1pt] (82,76)--(98,14)--(98,5)--(93,3)--(91,2)--(84,25)--(84,39)--(80,55)--cycle;
+  \draw[orange!75!black, line width=1.1pt] (82,76)--(20,70)--(19,32)--(14,24)--(2,39)--(5,42)--(1,65)--(3,82)--(9,97)--(29,89)--(50,93)--cycle;
+  \draw[violet!80!black, line width=1.1pt] (82,76)--(61,59)--(23,15)--(5,10)--(13,7)--(42,9)--(49,8)--(50,5)--(58,30)--cycle;
+  \foreach \x/\y in {61/62,57/69,98/52,96/44,88/51,85/60,98/14,98/5,93/3,91/2,84/25,84/39,80/55,20/70,19/32,14/24,2/39,5/42,1/65,3/82,9/97,29/89,50/93,61/59,23/15,5/10,13/7,42/9,49/8,50/5,58/30}{
+    \fill[navy] (\x,\y) circle (1.3);
+  }
+  \fill[rust] (80,74) rectangle (84,78);
+  \node[font=\scriptsize\bfseries\color{navy}, anchor=south west] at (83,77) {depo};
+  \draw[rulecol, thin] (0,0) rectangle (100,100);
+\end{tikzpicture}
+\caption{\texttt{A-n32-k5} doğrulanmış optimum rotaları (784).}
+\label{fig:route}
+\end{minipage}
+\end{figure}
+
+Şekil~\ref{fig:conv}, hibrit yapının etkisini somut biçimde gösterir: başlangıç popülasyonundaki en iyi geçerli çözüm 1624 iken yerel arama 1. nesilde 816'ya, 13. nesilde 786 yerel optimumuna iner; 65 nesillik platonun ardından 78. nesilde DE konum pertürbasyonu bu tuzaktan çıkarıp bilinen optimum 784'e ulaşır (Şekil~\ref{fig:route}).
+
+% ==================== 4. SONUÇ ====================
+\section{Sonuç}
+
+Bu doğrulama çalışmasıyla Souza vd.'nin (2023)~\cite{souza2023} CDELS sonuçları bağımsız olarak yeniden üretilmiş ve teyit edilmiştir. Altı CVRPLIB grubundan 65 problemde yürütülen 650 koşunun tamamı (kısmi 13 koşu dâhil 663/663) bilinen kesin optimuma ulaşmış; en iyi mesafe 65/65 eşleşirken \texttt{P-n55-k10} ortalaması 0,1 birim iyileştirilmiştir. Yazarın C referans koduyla yapılan 560 diferansiyel test, yerel aramanın C ile 7,5$\times$ hızlandırılması ve ham koordinat/SHA-256 tabanlı 79 birim testi, elde edilen sonuçların tekrarlanabilirliğini ve doğruluğunu güvence altına almıştır.
+
+% ==================== KAYNAKÇA ====================
+\begin{thebibliography}{10}
+\footnotesize
+\setlength{\itemsep}{2pt}
+
+\bibitem{souza2023}
+I. P. Souza, M. C. S. Boeres ve R. E. N. Moraes, ``A robust algorithm based on Differential Evolution with local search for the Capacitated Vehicle Routing Problem,'' \emph{Swarm and Evolutionary Computation}, c. 77, 101245, 2023. \href{https://doi.org/10.1016/j.swevo.2023.101245}{doi:10.1016/j.swevo.2023.101245}. Kaynak kodu: \url{https://github.com/israelpereira55/CDELS}.
+
+\bibitem{dantzig1959}
+G. B. Dantzig ve J. H. Ramser, ``The truck dispatching problem,'' \emph{Management Science}, c. 6, s. 1, ss. 80--91, 1959. \href{https://doi.org/10.1287/mnsc.6.1.80}{doi:10.1287/mnsc.6.1.80}.
+
+\bibitem{lenstra1981}
+J. K. Lenstra ve A. H. G. Rinnooy Kan, ``Complexity of vehicle routing and scheduling problems,'' \emph{Networks}, c. 11, s. 2, ss. 221--227, 1981. \href{https://doi.org/10.1002/net.3230110211}{doi:10.1002/net.3230110211}.
+
+\bibitem{storn1997}
+R. Storn ve K. Price, ``Differential evolution -- a simple and efficient heuristic for global optimization over continuous spaces,'' \emph{Journal of Global Optimization}, c. 11, s. 4, ss. 341--359, 1997. \href{https://doi.org/10.1023/A:1008202821328}{doi:10.1023/A:1008202821328}.
+
+\bibitem{teoh2015}
+B. E. Teoh, S. G. Ponnambalam ve G. Kanagaraj, ``Differential evolution algorithm with local search for capacitated vehicle routing problem,'' \emph{Int. J. Bio-Inspired Computation}, c. 7, s. 5, ss. 321--342, 2015. \href{https://doi.org/10.1504/IJBIC.2015.072260}{doi:10.1504/IJBIC.2015.072260}.
+
+\bibitem{augerat1995}
+P. Augerat vd., ``Computational results with a branch and cut code for the Capacitated Vehicle Routing Problem,'' Teknik Rapor, IMAG, 1995.
+
+\bibitem{christofides1969}
+N. Christofides ve S. Eilon, ``An algorithm for the vehicle-dispatching problem,'' \emph{Journal of the Operational Research Society}, c. 20, s. 3, ss. 309--318, 1969. \href{https://doi.org/10.1057/jors.1969.75}{doi:10.1057/jors.1969.75}.
+
+\bibitem{fisher1994}
+M. L. Fisher, ``Optimal solution of vehicle routing problems using minimum $k$-trees,'' \emph{Operations Research}, c. 42, s. 4, ss. 626--642, 1994. \href{https://doi.org/10.1287/opre.42.4.626}{doi:10.1287/opre.42.4.626}.
+
+\bibitem{christofides1979}
+N. Christofides, A. Mingozzi ve P. Toth, ``Loading problems,'' \emph{Combinatorial Optimization} içinde, ss. 339--369, John Wiley \& Sons, 1979.
+
+\bibitem{tsplib95}
+G. Reinelt, \emph{TSPLIB95}, Interdisziplinäres Zentrum für Wissenschaftliches Rechnen (IWR), Heidelberg, 1995; CVRPLIB (PUC-Rio): \url{https://galgos.inf.puc-rio.br/cvrplib/}.
+
+\end{thebibliography}
+
+\end{document}
